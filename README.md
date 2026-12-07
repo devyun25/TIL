@@ -1,1 +1,68 @@
 # TIL
+
+Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 저장소.
+**헷갈릴 때 바로 찾아보는 참고서**로 쓰는 게 목적이다.
+
+## 어디부터 볼까
+| 상황 | 볼 곳 |
+|---|---|
+| 시험, 실전 직전 빠르게 복습 | [헷갈렸던 것 모음](mistakes.md) |
+| 컨트랙트 코드를 감사할 때 | [스마트 컨트랙트 감사 체크리스트](cheatsheets/smart-contract-audit.md) |
+| 웹 버그바운티 할 때 | [웹 버그바운티 체크리스트](cheatsheets/web-bugbounty.md) |
+| wei, 1e18, 1e8 계산이 헷갈릴 때 | [단위와 숫자](cheatsheets/units-and-numbers.md) |
+| Remix 사용법이 기억 안 날 때 | [Remix + Sepolia](cheatsheets/remix-sepolia.md) |
+| 개념을 자세히 다시 볼 때 | 아래 주제별 노트 |
+| 그날 무엇을 했는지 볼 때 | 아래 날짜별 기록 |
+
+## 주제별 노트
+### 리눅스
+- [파일, inode, 링크](notes/linux/01-files-links.md)
+- [프로세스, 시그널, 환경 변수](notes/linux/02-process-signals.md)
+- [권한, 사용자, 그룹](notes/linux/03-permissions-users.md)
+- [파일 디스크립터, 리다이렉션, 파이프](notes/linux/04-fd-redirection-pipe.md)
+- [SSH, 네트워크, 자주 쓰는 도구](notes/linux/05-ssh-network-tools.md)
+
+### 블록체인
+- [블록체인 기초 (해시, 합의, 51%, L2)](notes/blockchain/01-basics.md)
+- [키, 서명, 트랜잭션](notes/blockchain/02-keys-signatures-tx.md)
+- [가스와 수수료 (+ Sepolia EIP-8037/7708)](notes/blockchain/03-gas-fees.md)
+- [지갑 보안과 서명 피싱](notes/blockchain/04-wallet-security.md)
+
+### 솔리디티
+- [기본 (타입, 가시성, view/pure, 게터, 배열/mapping)](notes/solidity/01-basics.md)
+- [calldata, ABI, 함수 선택자](notes/solidity/02-calldata-abi.md)
+- [다른 컨트랙트 부르기 (new, 인터페이스, 상속)](notes/solidity/03-calling-contracts.md)
+- [payable, require, 상태 변경, 형변환](notes/solidity/04-payable-require-state.md)
+- [Chainlink 오라클과 자릿수 계산](notes/solidity/05-oracle-decimals.md)
+
+### 웹
+- [HTTP 기초](notes/web/01-http-basics.md)
+- [Flask 코드를 공격자 눈으로 읽기](notes/web/02-flask-code-reading.md)
+- [쿠키와 세션](notes/web/03-cookie-session.md)
+- [웹 취약점 패턴 (IDOR, SQLi, XSS, 권한)](notes/web/04-vuln-patterns.md)
+
+## 날짜별 기록
+- [2026-11-26](daily/2026-11/26.md): 리눅스 링크와 프로세스, 블록체인 기초, Sepolia 첫 송금(204,600 가스), SSH 키 워게임
+- [2026-12-07](daily/2026-12/07.md): Fund Me 전반, 인터페이스 실험, Building a Web Service 완료
+
+## 진행 상황
+| 분야 | 완료 | 진행 중 |
+|---|---|---|
+| 드림핵 | Linux 101, Linux 201, Building a Web Service | Web Hacking Basics |
+| Web3 | Blockchain Basics, Simple Storage, Storage Factory, Fund Me 전반 | Fund Me 중반 |
+
+## 규칙
+- 워게임 **플래그와 풀이 전체는 올리지 않는다.** 개념과 삽질 과정만.
+- 개인키, 시드 문구, API 키는 절대 올리지 않는다.
+- 새로 헷갈린 건 [mistakes.md](mistakes.md)에, 새 감사 포인트는 체크리스트에 바로 추가한다.
+
+## 폴더 구조
+```
+README.md          ← 지금 이 파일 (목차)
+mistakes.md        ← 헷갈렸던 것 모음
+cheatsheets/       ← 실전용 체크리스트, 빠른 참고
+notes/             ← 주제별 개념 정리
+  linux/ blockchain/ solidity/ web/
+daily/             ← 날짜별 TIL
+  2026-11/ 2026-12/
+```
