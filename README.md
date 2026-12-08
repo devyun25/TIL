@@ -40,19 +40,21 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [Flask 코드를 공격자 눈으로 읽기](notes/web/02-flask-code-reading.md)
 - [쿠키와 세션](notes/web/03-cookie-session.md)
 - [웹 취약점 패턴 (IDOR, SQLi, XSS, 권한)](notes/web/04-vuln-patterns.md)
+- [XSS와 CSRF (+ 드림핵 xss-1, xss-2, csrf-1, csrf-2 풀이)](notes/web/05-xss-csrf.md)
 
 ## 날짜별 기록
 - [2026-11-26](daily/2026-11/26.md): 리눅스 링크와 프로세스, 블록체인 기초, Sepolia 첫 송금(204,600 가스), SSH 키 워게임
 - [2026-12-07](daily/2026-12/07.md): Fund Me 전반, 인터페이스 실험, Building a Web Service 완료
+- [2026-12-08](daily/2026-12/08.md): 드림핵 XSS, CSRF 유닛과 워게임 4문제
 
 ## 진행 상황
 | 분야 | 완료 | 진행 중 |
 |---|---|---|
-| 드림핵 | Linux 101, Linux 201, Building a Web Service | Web Hacking Basics |
+| 드림핵 | Linux 101, Linux 201, Building a Web Service, 웹 해킹 기초 XSS·CSRF 유닛 | 웹 해킹 기초 |
 | Web3 | Blockchain Basics, Simple Storage, Storage Factory, Fund Me 전반 | Fund Me 중반 |
 
 ## 규칙
-- 워게임 **플래그와 풀이 전체는 올리지 않는다.** 개념과 삽질 과정만.
+- 워게임은 **풀이와 페이로드까지** 정리한다. 단, **플래그 값(`DH{...}`)은 올리지 않는다.**
 - 개인키, 시드 문구, API 키는 절대 올리지 않는다.
 - 새로 헷갈린 건 [mistakes.md](mistakes.md)에, 새 감사 포인트는 체크리스트에 바로 추가한다.
 

@@ -38,3 +38,8 @@
 | render_template이 f-string보다 위험 | 반대. 템플릿은 **자동 이스케이프**, f-string HTML이 XSS | [취약점](notes/web/04-vuln-patterns.md) |
 | 세션은 항상 서버에 저장 | **Flask 기본 session은 서명된 쿠키**(브라우저 저장). 보이지만 못 고침 | [쿠키/세션](notes/web/03-cookie-session.md) |
 | 로그인 검사가 있으면 안전 | 로그인(인증)과 **내 것인지(인가)**는 다르다 | [취약점](notes/web/04-vuln-patterns.md) |
+| `<script>`는 어디서나 실행된다 | `innerHTML`로 넣으면 **실행 안 됨** → `<img src=x onerror=...>` | [XSS/CSRF](notes/web/05-xss-csrf.md) |
+| 워게임에서 "good"이 뜨면 성공 | 봇이 페이지를 열었다는 뜻뿐. `/memo`나 로그인으로 **직접 확인** | [XSS/CSRF](notes/web/05-xss-csrf.md) |
+| 주소창에 페이로드를 쳐도 똑같다 | 쿼리의 `+`는 **공백**. 직접 테스트할 땐 `%2B` | [XSS/CSRF](notes/web/05-xss-csrf.md) |
+| CSRF는 응답을 읽어야 한다 | 요청이 **가기만 하면** 된다. `<img>`가 깨져도 상관없음 | [XSS/CSRF](notes/web/05-xss-csrf.md) |
+| HttpOnly면 XSS가 막힌다 | 쿠키 **읽기만** 막는다. 스크립트는 여전히 돈다 | [XSS/CSRF](notes/web/05-xss-csrf.md) |
