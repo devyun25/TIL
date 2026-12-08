@@ -43,3 +43,9 @@
 | 주소창에 페이로드를 쳐도 똑같다 | 쿼리의 `+`는 **공백**. 직접 테스트할 땐 `%2B` | [XSS/CSRF](notes/web/05-xss-csrf.md) |
 | CSRF는 응답을 읽어야 한다 | 요청이 **가기만 하면** 된다. `<img>`가 깨져도 상관없음 | [XSS/CSRF](notes/web/05-xss-csrf.md) |
 | HttpOnly면 XSS가 막힌다 | 쿠키 **읽기만** 막는다. 스크립트는 여전히 돈다 | [XSS/CSRF](notes/web/05-xss-csrf.md) |
+| 이스케이프는 `<script>` 같은 명령어를 지우는 것 | `<` `>` `"` `'` `&` **특수 문자를** 글자 표기로 바꾸는 것 | [XSS/CSRF](notes/web/05-xss-csrf.md) |
+| 특수한 이스케이프 문자를 넣으면 뚫린다 | 이스케이프 자체는 안 뚫린다. **들어간 자리**(따옴표 없는 속성, `href`, JS)가 다르면 뚫린다 | [XSS/CSRF](notes/web/05-xss-csrf.md) |
+| DOM XSS 입력은 서버가 준 값에서 온다 | **주소창(URL)** → 페이지 JS → `innerHTML`. 서버를 안 거친다 | [XSS/CSRF](notes/web/05-xss-csrf.md) |
+| xss-2에서 script가 안 되는 건 "innerHTML 때문" | 반쪽. innerHTML로 넣은 **script 태그만** 실행 안 하는 규칙. **이벤트 핸들러는** 실행됨 | [XSS/CSRF](notes/web/05-xss-csrf.md) |
+| 상태 변경을 POST로 바꾸면 CSRF가 막힌다 | 폼 자동 제출로 똑같이 보낸다. 방어는 **공격자가 모르는 값**(토큰, 현재 비번) | [XSS/CSRF](notes/web/05-xss-csrf.md) |
+| GET이냐 POST냐가 취약점이다 | 값을 어디에 넣느냐(주소/바디)의 차이. 취약점은 **확인 없이 중요한 곳에 닿는 것** | [XSS/CSRF](notes/web/05-xss-csrf.md) |

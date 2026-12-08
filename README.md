@@ -40,7 +40,7 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [Flask 코드를 공격자 눈으로 읽기](notes/web/02-flask-code-reading.md)
 - [쿠키와 세션](notes/web/03-cookie-session.md)
 - [웹 취약점 패턴 (IDOR, SQLi, XSS, 권한)](notes/web/04-vuln-patterns.md)
-- [XSS와 CSRF (+ 드림핵 xss-1, xss-2, csrf-1, csrf-2 풀이)](notes/web/05-xss-csrf.md)
+- [XSS와 CSRF: 핵심 요약, 헷갈리면 안 되는 것, 실전 체크리스트, 드림핵 4문제 풀이](notes/web/05-xss-csrf.md)
 
 ## 날짜별 기록
 - [2026-11-26](daily/2026-11/26.md): 리눅스 링크와 프로세스, 블록체인 기초, Sepolia 첫 송금(204,600 가스), SSH 키 워게임
