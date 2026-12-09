@@ -28,6 +28,13 @@
 | `타입(주소)`는 새 컨트랙트를 만든다 | 새로 만드는 건 `new`. `타입(주소)`는 이미 있는 주소에 메뉴판 씌우기 | [호출](notes/solidity/03-calling-contracts.md) |
 | require에 걸려도 위 줄까지는 반영 | **전부 되돌림**. 가스비만 소모 | [payable](notes/solidity/04-payable-require-state.md) |
 | `/1e18`은 wei를 ETH로 바꾸는 것 | 1e18 × 1e18 = 1e36이 된 걸 **한 겹 벗기는 것** | [오라클](notes/solidity/05-oracle-decimals.md) |
+| modifier 안의 `msg.sender`는 constructor 때문에 배포자다 | 배포자로 **고정**된 건 `owner`. `msg.sender`는 **지금 부른 사람**(매번 바뀜) | [owner/withdraw](notes/solidity/06-owner-withdraw-reentrancy.md) |
+| owner 변수가 있으면 주인만 출금할 수 있다 | 확인하는 코드(`onlyOwner`)가 없으면 **아무나** 출금. 돈은 `msg.sender`에게 감 | [owner/withdraw](notes/solidity/06-owner-withdraw-reentrancy.md) |
+| 장부는 하나 | **명단**(`funders`, 주소 배열)과 **금액 장부**(`addressToAmountFunded`, mapping) 두 개 | [owner/withdraw](notes/solidity/06-owner-withdraw-reentrancy.md) |
+| `call`은 실패하면 알아서 되돌린다 | `false`만 준다. **`require(callSuccess)`**로 직접 확인. 안 하면 장부만 지워지고 돈은 남음 | [owner/withdraw](notes/solidity/06-owner-withdraw-reentrancy.md) |
+| `transfer`가 더 안전하다 | 2300 가스 고정이라 받는 쪽이 컨트랙트이거나 가스 규칙이 바뀌면 실패. `call` + 결과 확인 | [owner/withdraw](notes/solidity/06-owner-withdraw-reentrancy.md) |
+| 재진입은 장부를 안 지워서 생긴다 | **너무 늦게** 지워서. 외부 호출 전에 상태를 바꾼다 (Checks-Effects-Interactions) | [owner/withdraw](notes/solidity/06-owner-withdraw-reentrancy.md) |
+| 배포한 컨트랙트에 출금 함수를 나중에 추가할 수 있다 | 배포된 코드는 못 고친다. 새로 배포하면 새 주소의 새 컨트랙트. 예전 돈은 갇힘 (locked ether) | [owner/withdraw](notes/solidity/06-owner-withdraw-reentrancy.md) |
 
 ## 웹
 | ❌ | ✅ | 자세히 |
@@ -49,3 +56,6 @@
 | xss-2에서 script가 안 되는 건 "innerHTML 때문" | 반쪽. innerHTML로 넣은 **script 태그만** 실행 안 하는 규칙. **이벤트 핸들러는** 실행됨 | [XSS/CSRF](notes/web/05-xss-csrf.md) |
 | 상태 변경을 POST로 바꾸면 CSRF가 막힌다 | 폼 자동 제출로 똑같이 보낸다. 방어는 **공격자가 모르는 값**(토큰, 현재 비번) | [XSS/CSRF](notes/web/05-xss-csrf.md) |
 | GET이냐 POST냐가 취약점이다 | 값을 어디에 넣느냐(주소/바디)의 차이. 취약점은 **확인 없이 중요한 곳에 닿는 것** | [XSS/CSRF](notes/web/05-xss-csrf.md) |
+| `127.0.0.1`은 정해진 한 컴퓨터 | **요청하는 쪽 자신**. 내 브라우저면 내 PC, 서버가 요청하면 서버 | [SSRF](notes/web/06-ssrf.md) |
+| `127.0.0.1` 글자를 막으면 SSRF가 막힌다 | `127.1`, `0.0.0.0`, `LOCALHOST`, `2130706433` 등 **다른 표기**로 뚫림. 풀린 IP로 검사해야 함 | [SSRF](notes/web/06-ssrf.md) |
+| 밖에서 못 들어가는 내부 서버는 안전 | **서버 자신을 시키면** 들어가진다 (SSRF, csrf-1의 봇) | [SSRF](notes/web/06-ssrf.md) |

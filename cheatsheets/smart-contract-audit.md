@@ -17,7 +17,10 @@
 - [ ] 받은 ETH를 **꺼낼 방법**이 있나? (없으면 locked ether)
 - [ ] `payable`이 붙어야 할 곳에 있고, 붙으면 안 될 곳엔 없나?
 - [ ] 장부 업데이트가 `=`가 아니라 `+=`/`-=`로 맞게 돼 있나?
-- [ ] 외부로 돈을 보내기 **전에** 상태를 먼저 바꾸나? (reentrancy, 나중에 자세히)
+- [ ] 외부로 돈을 보내기 **전에** 상태를 먼저 바꾸나? (재진입, Checks-Effects-Interactions)
+- [ ] `call` 결과를 `require`로 확인하나? (안 하면 장부만 지워지고 돈은 남음)
+- [ ] `transfer`/`send`(2300 가스 고정)를 쓰지 않나?
+- [ ] 돈을 옮길 때 관련 장부도 같이 맞추나? (상태 불일치 → 장부를 믿는 다른 함수가 돈을 잘못 내줌)
 
 ## 3. 외부 호출과 오라클
 - [ ] 외부 컨트랙트 주소가 하드코딩돼 있지 않나? 누가 바꿀 수 있나?
@@ -49,3 +52,7 @@
 |---|---|
 | FundMe (전반) | stale price 미확인, 음수 가격 미확인, 주소 하드코딩, funders 중복, 출금 함수 없음 |
 | SimpleStorage | `store`에 접근 제어 없음 (누구나 값 변경) |
+| FundMe (중반) | withdraw에 onlyOwner, CEI 순서, call 확인 모두 있음. 남은 문제: 주소 하드코딩, stale price, funders 배열이 길어지면 withdraw 반복문 가스 DoS |
+| OwnerTest 도둑 실험 | onlyOwner를 지우자 계정 2가 값을 바꿈 |
+
+자세히: [Fund Me 중반](../notes/solidity/06-owner-withdraw-reentrancy.md)

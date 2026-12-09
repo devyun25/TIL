@@ -34,6 +34,7 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [다른 컨트랙트 부르기 (new, 인터페이스, 상속)](notes/solidity/03-calling-contracts.md)
 - [payable, require, 상태 변경, 형변환](notes/solidity/04-payable-require-state.md)
 - [Chainlink 오라클과 자릿수 계산](notes/solidity/05-oracle-decimals.md)
+- [owner, onlyOwner, withdraw, 재진입, library (Fund Me 중반)](notes/solidity/06-owner-withdraw-reentrancy.md)
 
 ### 웹
 - [HTTP 기초](notes/web/01-http-basics.md)
@@ -41,17 +42,19 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [쿠키와 세션](notes/web/03-cookie-session.md)
 - [웹 취약점 패턴 (IDOR, SQLi, XSS, 권한)](notes/web/04-vuln-patterns.md)
 - [XSS와 CSRF: 핵심 요약, 헷갈리면 안 되는 것, 실전 체크리스트, 드림핵 4문제 풀이](notes/web/05-xss-csrf.md)
+- [SSRF: 127.0.0.1은 "나 자신", 우회 표기, web-ssrf 풀이](notes/web/06-ssrf.md)
 
 ## 날짜별 기록
 - [2026-11-26](daily/2026-11/26.md): 리눅스 링크와 프로세스, 블록체인 기초, Sepolia 첫 송금(204,600 가스), SSH 키 워게임
 - [2026-12-07](daily/2026-12/07.md): Fund Me 전반, 인터페이스 실험, Building a Web Service 완료
 - [2026-12-08](daily/2026-12/08.md): 드림핵 XSS, CSRF 유닛과 워게임 4문제
+- [2026-12-09](daily/2026-12/09.md): Fund Me 중반(owner, withdraw, 재진입, library), 드림핵 SSRF와 web-ssrf
 
 ## 진행 상황
 | 분야 | 완료 | 진행 중 |
 |---|---|---|
-| 드림핵 | Linux 101, Linux 201, Building a Web Service, 웹 해킹 기초 XSS·CSRF 유닛 | 웹 해킹 기초 |
-| Web3 | Blockchain Basics, Simple Storage, Storage Factory, Fund Me 전반 | Fund Me 중반 |
+| 드림핵 | Linux 101, Linux 201, Building a Web Service, 웹 해킹 기초 XSS·CSRF·SSRF 유닛 | 웹 해킹 기초 (다음: Access Control) |
+| Web3 | Blockchain Basics, Simple Storage, Storage Factory, Fund Me 전반·중반 | Fund Me 완료 (constant, immutable, 커스텀 에러, receive/fallback) |
 
 ## 규칙
 - 워게임은 **풀이와 페이로드까지** 정리한다. 단, **플래그 값(`DH{...}`)은 올리지 않는다.**
