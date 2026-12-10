@@ -47,6 +47,8 @@
 - [ ] ETH를 받아야 하는 컨트랙트에 receive/fallback이 있나? 없으면 송금이 revert → 환불 반복문 DoS 가능
 - [ ] `call`로 보내는 순간 받는 쪽 receive가 **아무 코드나** 실행할 수 있다 → 상태는 그 전에 정리했나 (CEI)
 - [ ] 받는 주소가 EOA라고 가정하지 않나? (컨트랙트일 수 있다)
+- [ ] receive/fallback 안에서 **권한(owner, role)을 바꾸지 않나?** (Ethernaut 1 Fallback)
+- [ ] 권한을 바꾸는 경로가 여러 개면 **가장 싼 경로**의 조건이 충분히 강한가?
 
 ## 5. 배열, 반복문
 - [ ] 누구나 길이를 늘릴 수 있는 배열을 반복문으로 돌지 않나? (가스 한도 DoS)
@@ -66,6 +68,8 @@
 | SimpleStorage | `store`에 접근 제어 없음 (누구나 값 변경) |
 | FundMe (중반) | withdraw에 onlyOwner, CEI 순서, call 확인 모두 있음. 남은 문제: 주소 하드코딩, stale price, funders 배열이 길어지면 withdraw 반복문 가스 DoS |
 | OwnerTest 도둑 실험 | onlyOwner를 지우자 계정 2가 값을 바꿈 |
+| Ethernaut 0 Hello | 비밀번호가 public 변수 → 누구나 읽음 (private여도 storage는 공개) |
+| Ethernaut 1 Fallback | receive가 기여금 > 0만 보고 owner 변경 → 탈취 후 withdraw |
 | 내가 짠 FundMe3 (12/10) | 로직·CEI 정확. stale price·음수 가격 미확인, 피드 주소 하드코딩, 에러 이름 `Err__` |
 
 자세히: [Fund Me 중반](../notes/solidity/06-owner-withdraw-reentrancy.md) · [Fund Me 완료](../notes/solidity/07-constant-immutable-error-receive.md)

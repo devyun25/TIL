@@ -43,6 +43,10 @@
 | `call{value: x}("")`를 받으면 fallback | data가 비었으니 **receive**. receive가 없을 때만 fallback. 재진입 공격 코드는 receive에 | [Fund Me 완료](notes/solidity/07-constant-immutable-error-receive.md) |
 | 선택자는 맞고 인자가 틀려도 fallback으로 간다 | 선택자가 맞으면 **그 함수로** 간 뒤 인자 해독 실패로 revert. fallback은 선택자가 없을 때만 | [Fund Me 완료](notes/solidity/07-constant-immutable-error-receive.md) |
 | receive/fallback은 withdraw 같은 함수 안에 넣는다 | **컨트랙트 바로 안**, 다른 함수 옆. `function` 키워드 없이 `external payable` | [Fund Me 완료](notes/solidity/07-constant-immutable-error-receive.md) |
+| 콘솔에서 `authenticate(ethernaut0)` | 문자열은 **따옴표**. 없으면 변수 이름으로 읽어 ReferenceError | [Ethernaut 0](notes/ethernaut/level-00-hello-ethernaut.md) |
+| Fallback은 그냥 돈 보내면 owner가 된다 | receive의 require에 **contributions > 0** 조건. contribute로 먼저 기여금을 만들어야 함 | [Ethernaut 1](notes/ethernaut/level-01-fallback.md) |
+| 메타마스크 지갑 화면이 Localhost면 사이트도 Localhost | 최신 메타마스크는 **사이트별로 네트워크를 따로** 기억. 맨 아래 사이트 줄에서 확인 | [Ethernaut 로컬](notes/ethernaut/00-local-setup.md) |
+| 트랜잭션이 실패하면 가스 한도를 올려서 다시 | 먼저 **같은 컨트랙트의 다른 트랜잭션**도 실패하는지 본다. 공통 문제면 재시도는 돈 낭비 | [Ethernaut 로컬](notes/ethernaut/00-local-setup.md) |
 | constructor가 아래에 있으면 위 선언에 적용 안 된다 | Solidity는 위에서 아래로 실행하지 않는다. 배포 시 초기값 → constructor 순서 | [Fund Me 완료](notes/solidity/07-constant-immutable-error-receive.md) |
 
 ## 웹

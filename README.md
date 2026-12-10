@@ -11,6 +11,7 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 | 웹 버그바운티 할 때 | [웹 버그바운티 체크리스트](cheatsheets/web-bugbounty.md) |
 | wei, 1e18, 1e8 계산이 헷갈릴 때 | [단위와 숫자](cheatsheets/units-and-numbers.md) |
 | Remix 사용법이 기억 안 날 때 | [Remix + Sepolia](cheatsheets/remix-sepolia.md) |
+| 로컬 Ethernaut 다시 켤 때 | [Ethernaut 로컬 실행](notes/ethernaut/00-local-setup.md) |
 | 개념을 자세히 다시 볼 때 | 아래 주제별 노트 |
 | 그날 무엇을 했는지 볼 때 | 아래 날짜별 기록 |
 
@@ -37,6 +38,11 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [owner, onlyOwner, withdraw, 재진입, library (Fund Me 중반)](notes/solidity/06-owner-withdraw-reentrancy.md)
 - [constant, immutable, custom error, receive/fallback (Fund Me 완료)](notes/solidity/07-constant-immutable-error-receive.md)
 
+### Ethernaut (공격 풀이 = 감사 리포트 연습)
+- [로컬 실행 (Anvil + localhost:3000), 함정 해결](notes/ethernaut/00-local-setup.md)
+- [Level 0: Hello Ethernaut (public 비밀번호)](notes/ethernaut/level-00-hello-ethernaut.md)
+- [Level 1: Fallback (receive가 owner를 바꾼다)](notes/ethernaut/level-01-fallback.md)
+
 ### 웹
 - [HTTP 기초](notes/web/01-http-basics.md)
 - [Flask 코드를 공격자 눈으로 읽기](notes/web/02-flask-code-reading.md)
@@ -53,7 +59,7 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [2026-12-07](daily/2026-12/07.md): Fund Me 전반, 인터페이스 실험, Building a Web Service 완료
 - [2026-12-08](daily/2026-12/08.md): 드림핵 XSS, CSRF 유닛과 워게임 4문제
 - [2026-12-09](daily/2026-12/09.md): Fund Me 중반(owner, withdraw, 재진입, library), 드림핵 SSRF와 web-ssrf
-- [2026-12-10](daily/2026-12/10.md): 드림핵 Access Control·Command Injection·파일 취약점, Fund Me 완료와 처음부터 직접 짜기
+- [2026-12-10](daily/2026-12/10.md): 드림핵 Access Control·Command Injection·파일 취약점, Fund Me 완료와 처음부터 직접 짜기, Foundry 설치, 로컬 Ethernaut 0·1단계
 
 ## 진행 상황
 | 분야 | 완료 | 진행 중 |
@@ -63,6 +69,7 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 
 ## 규칙
 - 워게임은 **풀이와 페이로드까지** 정리한다. 단, **플래그 값(`DH{...}`)은 올리지 않는다.**
+- Ethernaut는 **내가 푼 것만, 내 말로**, 리포트 형식(목표 / 취약점 / 공격 순서 / PoC / 감사 체크 / 리포트 한 줄)으로 정리한다.
 - 개인키, 시드 문구, API 키는 절대 올리지 않는다.
 - 새로 헷갈린 건 [mistakes.md](mistakes.md)에, 새 감사 포인트는 체크리스트에 바로 추가한다.
 
@@ -72,7 +79,7 @@ README.md          ← 지금 이 파일 (목차)
 mistakes.md        ← 헷갈렸던 것 모음
 cheatsheets/       ← 실전용 체크리스트, 빠른 참고
 notes/             ← 주제별 개념 정리
-  linux/ blockchain/ solidity/ web/
+  linux/ blockchain/ solidity/ web/ ethernaut/
 daily/             ← 날짜별 TIL
   2026-11/ 2026-12/
 ```
