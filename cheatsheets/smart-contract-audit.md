@@ -36,6 +36,18 @@
 - [ ] `unchecked` 블록 안에서 오버플로가 가능하지 않나?
 - [ ] 경계값: `>` vs `>=`, 배열 인덱스 0과 마지막 (off-by-one)
 
+## 4-1. 리팩토링, 에러
+- [ ] `require` → `if-revert`로 바뀐 곳: 조건이 **정확히 반대**인가? (`>=`↔`<`, `&&`↔`||` 드모르간)
+- [ ] 바뀌지 않는 state 변수가 constant/immutable이 아닌가? → Gas
+- [ ] 문자열 revert 대신 custom error? → Gas (Informational)
+- [ ] owner가 immutable이면 소유권 이전 불가. 의도한 설계인가?
+
+## 4-2. receive / fallback
+- [ ] receive/fallback이 **숨은 입구**가 되지 않나? 안에서 무엇을 호출하나?
+- [ ] ETH를 받아야 하는 컨트랙트에 receive/fallback이 있나? 없으면 송금이 revert → 환불 반복문 DoS 가능
+- [ ] `call`로 보내는 순간 받는 쪽 receive가 **아무 코드나** 실행할 수 있다 → 상태는 그 전에 정리했나 (CEI)
+- [ ] 받는 주소가 EOA라고 가정하지 않나? (컨트랙트일 수 있다)
+
 ## 5. 배열, 반복문
 - [ ] 누구나 길이를 늘릴 수 있는 배열을 반복문으로 돌지 않나? (가스 한도 DoS)
 - [ ] 중복 항목이 쌓이지 않나?
@@ -54,5 +66,6 @@
 | SimpleStorage | `store`에 접근 제어 없음 (누구나 값 변경) |
 | FundMe (중반) | withdraw에 onlyOwner, CEI 순서, call 확인 모두 있음. 남은 문제: 주소 하드코딩, stale price, funders 배열이 길어지면 withdraw 반복문 가스 DoS |
 | OwnerTest 도둑 실험 | onlyOwner를 지우자 계정 2가 값을 바꿈 |
+| 내가 짠 FundMe3 (12/10) | 로직·CEI 정확. stale price·음수 가격 미확인, 피드 주소 하드코딩, 에러 이름 `Err__` |
 
-자세히: [Fund Me 중반](../notes/solidity/06-owner-withdraw-reentrancy.md)
+자세히: [Fund Me 중반](../notes/solidity/06-owner-withdraw-reentrancy.md) · [Fund Me 완료](../notes/solidity/07-constant-immutable-error-receive.md)

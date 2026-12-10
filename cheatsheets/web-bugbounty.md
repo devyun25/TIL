@@ -31,6 +31,8 @@
 
 입력에서 동작으로 가는 길에 **없는 검사**가 취약점이다.
 - 입력 → `return`/`innerHTML`, 검사 없음 → XSS
+- 입력 → `os.system`/`subprocess(shell=True)` → Command Injection
+- 입력 → `open(경로 + 입력)` → Path Traversal
 - GET + 상태 변경 + 쿠키(IP)만 확인 → CSRF
 
 ## XSS 빠른 점검
@@ -57,6 +59,29 @@
 - [ ] **주의:** 내부망·포트 스캔은 프로그램 규칙상 금지인 경우가 많다. 스코프 먼저
 
 자세히: [SSRF](../notes/web/06-ssrf.md)
+
+## Access Control 빠른 점검
+- [ ] 계정 A로 B의 id 넣기 (수평), 일반 계정으로 관리자 URL·API 직접 호출 (수직)
+- [ ] 권한 판단 값이 쿠키/헤더/파라미터에 보이면 바꿔 보기 (`role=admin`, `X-...: true`)
+- [ ] 읽기는 막혔는데 수정/삭제가 열려 있지 않나
+
+자세히: [Access Control](../notes/web/07-access-control.md)
+
+## Command Injection 빠른 점검
+- [ ] ping, nslookup, 변환, 압축 등 외부 프로그램을 부를 만한 기능
+- [ ] 메타 문자: `;` `&&` `|` `$()` 백틱, 따옴표 닫기 `"`, 주석 `#`
+- [ ] 결과가 안 보이면 `sleep 5`로 지연 확인
+- [ ] 증명은 `id` 정도까지만
+
+자세히: [Command Injection](../notes/web/08-command-injection.md)
+
+## 파일 업로드/다운로드 빠른 점검
+- [ ] 다운로드 파라미터에 `../` (`?file=../app.py`)
+- [ ] 업로드: 서버 실행 확장자 (`.phtml`, `.php5`, `.PhP`), Content-Type만 검사하는지
+- [ ] 업로드: `.html`/`.svg`가 같은 도메인에서 열리나 → XSS
+- [ ] 증명은 무해한 출력 수준. 실제 웹 셸 금지
+
+자세히: [파일 취약점](../notes/web/09-file-vulnerability.md)
 
 ## 단서
 - **500 에러**: 서버가 예상 못 한 입력 → 근처를 더 본다

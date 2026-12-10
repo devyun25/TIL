@@ -35,6 +35,15 @@
 | `transfer`가 더 안전하다 | 2300 가스 고정이라 받는 쪽이 컨트랙트이거나 가스 규칙이 바뀌면 실패. `call` + 결과 확인 | [owner/withdraw](notes/solidity/06-owner-withdraw-reentrancy.md) |
 | 재진입은 장부를 안 지워서 생긴다 | **너무 늦게** 지워서. 외부 호출 전에 상태를 바꾼다 (Checks-Effects-Interactions) | [owner/withdraw](notes/solidity/06-owner-withdraw-reentrancy.md) |
 | 배포한 컨트랙트에 출금 함수를 나중에 추가할 수 있다 | 배포된 코드는 못 고친다. 새로 배포하면 새 주소의 새 컨트랙트. 예전 돈은 갇힘 (locked ether) | [owner/withdraw](notes/solidity/06-owner-withdraw-reentrancy.md) |
+| transaction cost 차이가 작으면 별 차이 없다 | 모든 트랜잭션에 기본료 21,000이 섞인 착시. **빼서 절댓값**으로 비교 (GasTest: 둘 다 2,165) | [Fund Me 완료](notes/solidity/07-constant-immutable-error-receive.md) |
+| constant와 immutable은 같다 | 값을 정하는 **때**가 다르다. constant = 코드 작성 시, immutable = 배포 시(constructor) | [Fund Me 완료](notes/solidity/07-constant-immutable-error-receive.md) |
+| require의 쉼표 뒤는 실패하면 실행되는 문장 | **에러 메시지**일 뿐 | [Fund Me 완료](notes/solidity/07-constant-immutable-error-receive.md) |
+| require를 if-revert로 바꿀 때 조건은 그대로 | **반대로 뒤집는다.** `>=` → `<`, `==` → `!=`, `a && b` → `!a \|\| !b` | [Fund Me 완료](notes/solidity/07-constant-immutable-error-receive.md) |
+| receive는 돈이 올 때만 실행 | **data가 비면** 0원이어도 실행 (실험 C) | [Fund Me 완료](notes/solidity/07-constant-immutable-error-receive.md) |
+| `call{value: x}("")`를 받으면 fallback | data가 비었으니 **receive**. receive가 없을 때만 fallback. 재진입 공격 코드는 receive에 | [Fund Me 완료](notes/solidity/07-constant-immutable-error-receive.md) |
+| 선택자는 맞고 인자가 틀려도 fallback으로 간다 | 선택자가 맞으면 **그 함수로** 간 뒤 인자 해독 실패로 revert. fallback은 선택자가 없을 때만 | [Fund Me 완료](notes/solidity/07-constant-immutable-error-receive.md) |
+| receive/fallback은 withdraw 같은 함수 안에 넣는다 | **컨트랙트 바로 안**, 다른 함수 옆. `function` 키워드 없이 `external payable` | [Fund Me 완료](notes/solidity/07-constant-immutable-error-receive.md) |
+| constructor가 아래에 있으면 위 선언에 적용 안 된다 | Solidity는 위에서 아래로 실행하지 않는다. 배포 시 초기값 → constructor 순서 | [Fund Me 완료](notes/solidity/07-constant-immutable-error-receive.md) |
 
 ## 웹
 | ❌ | ✅ | 자세히 |
@@ -59,3 +68,10 @@
 | `127.0.0.1`은 정해진 한 컴퓨터 | **요청하는 쪽 자신**. 내 브라우저면 내 PC, 서버가 요청하면 서버 | [SSRF](notes/web/06-ssrf.md) |
 | `127.0.0.1` 글자를 막으면 SSRF가 막힌다 | `127.1`, `0.0.0.0`, `LOCALHOST`, `2130706433` 등 **다른 표기**로 뚫림. 풀린 IP로 검사해야 함 | [SSRF](notes/web/06-ssrf.md) |
 | 밖에서 못 들어가는 내부 서버는 안전 | **서버 자신을 시키면** 들어가진다 (SSRF, csrf-1의 봇) | [SSRF](notes/web/06-ssrf.md) |
+| 화면에 버튼이 없으면 그 기능은 못 쓴다 | 요청을 **직접** 보내면 된다. 숨김 ≠ 보안 | [Access Control](notes/web/07-access-control.md) |
+| Burp에서 요청이 안 가면 서버 문제 | 헤더 끝 **빈 줄**(엔터 두 번)이 없으면 서버가 계속 기다린다 → timeout | [Access Control](notes/web/07-access-control.md) |
+| 커맨드 인젝션의 `#`은 특별한 공격 기호 | 셸 **주석**. 서버가 붙여 둔 남은 `"`를 지우려고 쓴다 | [Command Injection](notes/web/08-command-injection.md) |
+| 입력칸 `pattern` 검사가 있으면 안전 | 브라우저 쪽 검사. 요청을 직접 보내면 무시 | [Command Injection](notes/web/08-command-injection.md) |
+| 악성 업로드 = 웹 셸(RCE)뿐 | `.html`/`.svg`만 올라가도 저장형 XSS → 쿠키 탈취, CSRF | [파일 취약점](notes/web/09-file-vulnerability.md) |
+| 업로드 필터가 `.php`를 막으면 안전 | `.phtml`, `.php5`, `.pht`도 PHP로 실행될 수 있다 (Apache `FilesMatch`) | [파일 취약점](notes/web/09-file-vulnerability.md) |
+| `../`는 정확한 개수만큼 | 루트에서 `..`는 루트에 머문다. 넉넉히 넣어도 된다 | [파일 취약점](notes/web/09-file-vulnerability.md) |
