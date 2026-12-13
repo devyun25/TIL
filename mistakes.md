@@ -48,6 +48,14 @@
 | 메타마스크 지갑 화면이 Localhost면 사이트도 Localhost | 최신 메타마스크는 **사이트별로 네트워크를 따로** 기억. 맨 아래 사이트 줄에서 확인 | [Ethernaut 로컬](notes/ethernaut/00-local-setup.md) |
 | 트랜잭션이 실패하면 가스 한도를 올려서 다시 | 먼저 **같은 컨트랙트의 다른 트랜잭션**도 실패하는지 본다. 공통 문제면 재시도는 돈 낭비 | [Ethernaut 로컬](notes/ethernaut/00-local-setup.md) |
 | constructor가 아래에 있으면 위 선언에 적용 안 된다 | Solidity는 위에서 아래로 실행하지 않는다. 배포 시 초기값 → constructor 순서 | [Fund Me 완료](notes/solidity/07-constant-immutable-error-receive.md) |
+| 테스트에서 `msg.sender`는 배포한 사람 | **그 함수를 바로 앞에서 부른 자.** 테스트 함수 안은 Foundry 기본 호출자(0x1804), FundMe 안은 테스트 컨트랙트(0x7FA9) | [Fund Me 테스트](notes/foundry/02-fundme-test-fork-mock.md) |
+| 장부 키가 0x7FA9인 건 "테스트 컨트랙트가 배포해서" | **fund()를 부른 게** 테스트 컨트랙트라서. 배포(i_owner)와 호출(장부 키)은 별개 사건 | [Fund Me 테스트](notes/foundry/02-fundme-test-fork-mock.md) |
+| 로컬 테스트에서 Sepolia 가격피드를 부르면 된다 | 로컬 체인의 그 주소는 **코드 없는 빈 집** → revert. 포크나 Mock 필요 | [Fund Me 테스트](notes/foundry/02-fundme-test-fork-mock.md) |
+| `makeAddr`로 만든 유저는 바로 송금 가능 | 지갑이 **0 ETH**. `vm.deal`로 잔액을 넣어야 함 | [Fund Me 테스트](notes/foundry/02-fundme-test-fork-mock.md) |
+| `@chainlink/...`는 설치만 하면 import된다 | `@chainlink`는 별명. **remappings**로 `lib/` 실제 경로에 연결해야 함 | [Fund Me 테스트](notes/foundry/02-fundme-test-fork-mock.md) |
+| Mock 가격은 18자리로 넣는다 | 진짜 Chainlink처럼 **8자리**(`2000e8`). 형식이 다르면 틀린 코드도 PASS | [Fund Me 테스트](notes/foundry/02-fundme-test-fork-mock.md) |
+| `public`이면 안전하게 공개된 함수 | `public`은 **가시성**(밖에서 부를 수 있음). 누가 부를지(권한)는 `onlyOwner` 같은 걸 따로 걸어야 함 | [12/13 기록](daily/2026-12/13.md) |
+| 컨트랙트 주소는 코드로 정해진다 | **배포 계정 + nonce**로 정해진다 | [Simple Storage](notes/foundry/01-simple-storage.md) |
 
 ## 웹
 | ❌ | ✅ | 자세히 |
@@ -79,3 +87,4 @@
 | 악성 업로드 = 웹 셸(RCE)뿐 | `.html`/`.svg`만 올라가도 저장형 XSS → 쿠키 탈취, CSRF | [파일 취약점](notes/web/09-file-vulnerability.md) |
 | 업로드 필터가 `.php`를 막으면 안전 | `.phtml`, `.php5`, `.pht`도 PHP로 실행될 수 있다 (Apache `FilesMatch`) | [파일 취약점](notes/web/09-file-vulnerability.md) |
 | `../`는 정확한 개수만큼 | 루트에서 `..`는 루트에 머문다. 넉넉히 넣어도 된다 | [파일 취약점](notes/web/09-file-vulnerability.md) |
+| SQLi 서브쿼리는 아무 데나 붙이면 된다 | INSERT의 VALUES 안에서는 **값이 들어갈 자리**에만. `', (SELECT ...))#` | [SQL Injection](notes/web/10-sql-injection.md) |

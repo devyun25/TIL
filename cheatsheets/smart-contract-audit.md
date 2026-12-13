@@ -12,6 +12,8 @@
 - [ ] `onlyOwner` 같은 modifier가 빠진 함수는 없나?
 - [ ] 인증에 `tx.origin`을 쓰지 않나? (`msg.sender`여야 함)
 - [ ] 상속받은 부모 컨트랙트의 public 함수가 열려 있지 않나?
+- [ ] `public`/`external`을 **권한**으로 착각하지 않았나? 가시성 ≠ 접근 제어
+- [ ] owner를 `msg.sender`로 정할 때, 배포를 **팩토리 컨트랙트**가 하면 owner가 팩토리가 되지 않나?
 
 ## 2. 돈 흐름
 - [ ] 받은 ETH를 **꺼낼 방법**이 있나? (없으면 locked ether)
@@ -28,6 +30,7 @@
 - [ ] 오라클 가격: `updatedAt`으로 **오래된 가격(stale)** 확인을 하나?
 - [ ] 오라클 가격: `answer > 0` 확인 후 `uint256()` 변환을 하나?
 - [ ] `decimals`를 하드코딩하지 않나?
+- [ ] 테스트의 Mock 가격이 진짜 피드와 **같은 형식**(소수점 자리)인가? 다르면 틀린 코드도 PASS
 
 ## 4. 숫자
 - [ ] **나누기 전에 곱하나?** (정밀도 손실)
@@ -73,3 +76,5 @@
 | 내가 짠 FundMe3 (12/10) | 로직·CEI 정확. stale price·음수 가격 미확인, 피드 주소 하드코딩, 에러 이름 `Err__` |
 
 자세히: [Fund Me 중반](../notes/solidity/06-owner-withdraw-reentrancy.md) · [Fund Me 완료](../notes/solidity/07-constant-immutable-error-receive.md)
+| Foundry FundMe | 가격피드 주소를 constructor로 받게 리팩터링 (하드코딩 해결). 남은 것: stale price, 음수 가격 |
+| Basics.sol (연습) | `Basic()`이 public, 권한 없음 → 누구나 주인 자리 기록을 덮어씀 |

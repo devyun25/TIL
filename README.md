@@ -11,6 +11,7 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 | 웹 버그바운티 할 때 | [웹 버그바운티 체크리스트](cheatsheets/web-bugbounty.md) |
 | wei, 1e18, 1e8 계산이 헷갈릴 때 | [단위와 숫자](cheatsheets/units-and-numbers.md) |
 | Remix 사용법이 기억 안 날 때 | [Remix + Sepolia](cheatsheets/remix-sepolia.md) |
+| Foundry 큰 흐름이 헷갈릴 때 | [흐름 지도](notes/foundry/00-flow-map.md) |
 | 로컬 Ethernaut 다시 켤 때 | [Ethernaut 로컬 실행](notes/ethernaut/00-local-setup.md) |
 | 개념을 자세히 다시 볼 때 | 아래 주제별 노트 |
 | 그날 무엇을 했는지 볼 때 | 아래 날짜별 기록 |
@@ -38,6 +39,11 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [owner, onlyOwner, withdraw, 재진입, library (Fund Me 중반)](notes/solidity/06-owner-withdraw-reentrancy.md)
 - [constant, immutable, custom error, receive/fallback (Fund Me 완료)](notes/solidity/07-constant-immutable-error-receive.md)
 
+### Foundry
+- [흐름 지도: Remix에서 Foundry 테스트까지](notes/foundry/00-flow-map.md)
+- [Simple Storage: 빌드, keystore, forge create/script, cast call/send](notes/foundry/01-simple-storage.md)
+- [Fund Me: 테스트, msg.sender 호출 사슬, 포크, prank/deal, remappings, Mock](notes/foundry/02-fundme-test-fork-mock.md)
+
 ### Ethernaut (공격 풀이 = 감사 리포트 연습)
 - [로컬 실행 (Anvil + localhost:3000), 함정 해결](notes/ethernaut/00-local-setup.md)
 - [Level 0: Hello Ethernaut (public 비밀번호)](notes/ethernaut/level-00-hello-ethernaut.md)
@@ -53,6 +59,7 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [Access Control: 인증 vs 인가, 수평/수직, Dream NAS](notes/web/07-access-control.md)
 - [Command Injection: 메타 문자, command-injection-1 풀이](notes/web/08-command-injection.md)
 - [파일 취약점: Path Traversal, 업로드(웹 셸·XSS), Apache FilesMatch](notes/web/09-file-vulnerability.md)
+- [SQL Injection: 쿼리 틀과 입력 자리, 서브쿼리 INSERT, Union vs Blind](notes/web/10-sql-injection.md)
 
 ## 날짜별 기록
 - [2026-11-26](daily/2026-11/26.md): 리눅스 링크와 프로세스, 블록체인 기초, Sepolia 첫 송금(204,600 가스), SSH 키 워게임
@@ -60,12 +67,14 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [2026-12-08](daily/2026-12/08.md): 드림핵 XSS, CSRF 유닛과 워게임 4문제
 - [2026-12-09](daily/2026-12/09.md): Fund Me 중반(owner, withdraw, 재진입, library), 드림핵 SSRF와 web-ssrf
 - [2026-12-10](daily/2026-12/10.md): 드림핵 Access Control·Command Injection·파일 취약점, Fund Me 완료와 처음부터 직접 짜기, Foundry 설치, 로컬 Ethernaut 0·1단계
+- [2026-12-11](daily/2026-12/11.md): Foundry Simple Storage (빌드, keystore, 배포, cast call/send)
+- [2026-12-13](daily/2026-12/13.md): 드림핵 SQL Injection, Foundry Fund Me 테스트·포크·remappings·Mock, Solidity 기초 직접 쓰기
 
 ## 진행 상황
 | 분야 | 완료 | 진행 중 |
 |---|---|---|
-| 드림핵 | Linux 101, Linux 201, Building a Web Service, 웹 해킹 기초 XSS·CSRF·SSRF·Access Control·Command Injection·File Vulnerability 유닛 | 웹 해킹 기초 (남음: SQLi, NoSQLi, JWT) |
-| Web3 | Blockchain Basics, Simple Storage, Storage Factory, Fund Me (Solidity 기초 과정 완료) | Foundry 설치 → Foundry Simple Storage |
+| 드림핵 | Linux 101, Linux 201, Building a Web Service, 웹 해킹 기초 XSS·CSRF·SSRF·Access Control·Command Injection·File Vulnerability·SQL Injection 유닛 | 웹 해킹 기초 (남음: NoSQLi, JWT) |
+| Web3 | Blockchain Basics, Simple Storage, Storage Factory, Fund Me (Solidity 기초 과정 완료), Foundry Simple Storage | Foundry Fund Me (다음: HelperConfig) |
 
 ## 규칙
 - 워게임은 **풀이와 페이로드까지** 정리한다. 단, **플래그 값(`DH{...}`)은 올리지 않는다.**
@@ -79,7 +88,7 @@ README.md          ← 지금 이 파일 (목차)
 mistakes.md        ← 헷갈렸던 것 모음
 cheatsheets/       ← 실전용 체크리스트, 빠른 참고
 notes/             ← 주제별 개념 정리
-  linux/ blockchain/ solidity/ web/ ethernaut/
+  linux/ blockchain/ solidity/ foundry/ web/ ethernaut/
 daily/             ← 날짜별 TIL
   2026-11/ 2026-12/
 ```
