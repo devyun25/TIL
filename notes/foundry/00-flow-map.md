@@ -26,7 +26,12 @@
    ▼
 [Mock] 로컬에 가짜 가격 피드를 직접 배포 → 인터넷 없이 테스트
    ▼
-[다음] HelperConfig: 체인마다 진짜/Mock 주소를 자동으로 고르기
+[HelperConfig] 체인마다 진짜/Mock 주소를 자동으로 고르기          (12/15)
+   │  테스트와 배포가 같은 스크립트 → broadcast 안의 배포자 = 지갑
+   ▼
+[Lottery] 약한 난수 → VRF 요청/콜백, event, 언제 vs 누가 막기
+   ▼
+[다음] Smart Contract Security: 감사 프로세스, PasswordStore, Puppy Raffle
 ```
 
 ## 각 단계가 앞 단계의 어떤 불편을 해결했나
@@ -37,6 +42,8 @@
 | 리팩터링 | 주소가 하드코딩 → 로컬에선 빈 집 | constructor로 주소를 받음 | 〃 |
 | 포크 | 로컬엔 Chainlink가 없음 | Sepolia 상태를 빌려옴 | 〃 |
 | Mock | 포크는 인터넷 필요, 느림 | 가짜 가격 피드를 로컬에 배포 | 〃 |
+| HelperConfig | 테스트는 Mock, 배포는 진짜… 코드를 두 벌 관리 | chainid로 자동 선택, 테스트가 배포 스크립트를 거침 | [HelperConfig](03-helperconfig-withdraw-storage.md) |
+| Lottery | 블록 값 난수는 예측 가능 | VRF 요청 → 콜백, 콜백 보내는 사람 검사 | [Lottery](04-lottery-vrf.md) |
 
 ## 오늘 꼭 남길 개념 3개
 1. **msg.sender = 지금 실행 중인 함수를 바로 앞에서 부른 자.** 그 줄이 **어느 컨트랙트 코드 안에 적혀 있나**를 보면 답이 나온다.

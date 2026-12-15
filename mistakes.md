@@ -56,6 +56,12 @@
 | Mock 가격은 18자리로 넣는다 | 진짜 Chainlink처럼 **8자리**(`2000e8`). 형식이 다르면 틀린 코드도 PASS | [Fund Me 테스트](notes/foundry/02-fundme-test-fork-mock.md) |
 | `public`이면 안전하게 공개된 함수 | `public`은 **가시성**(밖에서 부를 수 있음). 누가 부를지(권한)는 `onlyOwner` 같은 걸 따로 걸어야 함 | [12/13 기록](daily/2026-12/13.md) |
 | 컨트랙트 주소는 코드로 정해진다 | **배포 계정 + nonce**로 정해진다 | [Simple Storage](notes/foundry/01-simple-storage.md) |
+| require→if에서 비교만 뒤집으면 된다 | **`&&` ↔ `||`도 바꾼다** (드모르간). `require(a && b)` → `if (!a || !b) revert`. 그대로 두면 owner 검사가 사라짐 | [12/15 기록](daily/2026-12/15.md) |
+| 컨트랙트 몸통에 `if`를 써도 된다 | 실행 문장(`if`, 대입, `emit`)은 **함수 안**에만. 몸통엔 선언만 (선언+초기값은 OK) | [Lottery](notes/foundry/04-lottery-vrf.md) |
+| 배포 스크립트가 배포하면 owner = 스크립트 컨트랙트 | **broadcast 안**이면 배포자 = 지갑 (테스트에선 0x1804) | [HelperConfig](notes/foundry/03-helperconfig-withdraw-storage.md) |
+| 잔액 비교 기준은 아무 때나 적어도 된다 | 기준점은 사건 **전에**. 후에 적으면 이미 바뀐 값이 기준이 됨 | [HelperConfig](notes/foundry/03-helperconfig-withdraw-storage.md) |
+| interface 타입 상태 변수는 storage에 없다 | 내용은 주소 하나 → 일반 상태 변수, 슬롯 차지 (constant/immutable만 빠짐) | [HelperConfig](notes/foundry/03-helperconfig-withdraw-storage.md) |
+| Mock 파일도 `.t.sol` | `.t.sol` = 테스트 파일. Mock은 소품이라 `test/mocks/이름.sol` | [Lottery](notes/foundry/04-lottery-vrf.md) |
 
 ## 웹
 | ❌ | ✅ | 자세히 |
@@ -88,3 +94,4 @@
 | 업로드 필터가 `.php`를 막으면 안전 | `.phtml`, `.php5`, `.pht`도 PHP로 실행될 수 있다 (Apache `FilesMatch`) | [파일 취약점](notes/web/09-file-vulnerability.md) |
 | `../`는 정확한 개수만큼 | 루트에서 `..`는 루트에 머문다. 넉넉히 넣어도 된다 | [파일 취약점](notes/web/09-file-vulnerability.md) |
 | SQLi 서브쿼리는 아무 데나 붙이면 된다 | INSERT의 VALUES 안에서는 **값이 들어갈 자리**에만. `', (SELECT ...))#` | [SQL Injection](notes/web/10-sql-injection.md) |
+| 파일 업로드 취약점 = 경로를 따라가 트리 유추 | 그건 **다운로드**(Path Traversal, 읽기). 업로드는 실행될 파일을 **쓰기** (웹 셸 RCE, html/svg XSS) | [파일 취약점](notes/web/09-file-vulnerability.md) |

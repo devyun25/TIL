@@ -13,6 +13,8 @@
 - [ ] 인증에 `tx.origin`을 쓰지 않나? (`msg.sender`여야 함)
 - [ ] 상속받은 부모 컨트랙트의 public 함수가 열려 있지 않나?
 - [ ] `public`/`external`을 **권한**으로 착각하지 않았나? 가시성 ≠ 접근 제어
+- [ ] 오라클/VRF **콜백 함수**가 보내는 사람(코디네이터)을 확인하나?
+- [ ] 아무나 부를 수 있는 함수라면, **언제** 불러도 안전한가? (시간·상태 조건)
 - [ ] owner를 `msg.sender`로 정할 때, 배포를 **팩토리 컨트랙트**가 하면 owner가 팩토리가 되지 않나?
 
 ## 2. 돈 흐름
@@ -30,6 +32,7 @@
 - [ ] 오라클 가격: `updatedAt`으로 **오래된 가격(stale)** 확인을 하나?
 - [ ] 오라클 가격: `answer > 0` 확인 후 `uint256()` 변환을 하나?
 - [ ] `decimals`를 하드코딩하지 않나?
+- [ ] 난수를 `block.timestamp`, `prevrandao`, `msg.sender` 등으로 만들지 않나? (약한 난수, 같은 tx에서 미리 계산 가능)
 - [ ] 테스트의 Mock 가격이 진짜 피드와 **같은 형식**(소수점 자리)인가? 다르면 틀린 코드도 PASS
 
 ## 4. 숫자
@@ -44,6 +47,8 @@
 - [ ] 바뀌지 않는 state 변수가 constant/immutable이 아닌가? → Gas
 - [ ] 문자열 revert 대신 custom error? → Gas (Informational)
 - [ ] owner가 immutable이면 소유권 이전 불가. 의도한 설계인가?
+- [ ] 중요한 상태 변화에 event가 있나? (Missing events, Low/Info)
+- [ ] enum의 첫 값(기본값)이 위험한 상태가 아닌가?
 
 ## 4-2. receive / fallback
 - [ ] receive/fallback이 **숨은 입구**가 되지 않나? 안에서 무엇을 호출하나?
@@ -78,3 +83,5 @@
 자세히: [Fund Me 중반](../notes/solidity/06-owner-withdraw-reentrancy.md) · [Fund Me 완료](../notes/solidity/07-constant-immutable-error-receive.md)
 | Foundry FundMe | 가격피드 주소를 constructor로 받게 리팩터링 (하드코딩 해결). 남은 것: stale price, 음수 가격 |
 | Basics.sol (연습) | `Basic()`이 public, 권한 없음 → 누구나 주인 자리 기록을 덮어씀 |
+| Foundry FundMe (storage) | `s_priceFeed`는 한 번만 쓰고 안 바뀜 → immutable 가능 (Gas) |
+| Lottery (Raffle) | VRF 콜백에 코디네이터 검사, performUpkeep에 checkUpkeep 재확인, CEI 있음. 없으면 각각 난수 주입 / 조기 추첨 |

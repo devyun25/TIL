@@ -153,7 +153,7 @@ fundMe = new FundMe(address(mock));
 - **FundMe는 왜 가짜인지 모르나?** 호출은 `latestRoundData()`의 **4바이트 selector**로 간다. 받는 쪽에 그 함수만 있으면 대답한다. interface는 "이 함수가 있다고 믿겠다"는 약속일 뿐.
 
 ## 다음
-- HelperConfig: Sepolia면 진짜 주소, 로컬(Anvil)이면 Mock을 배포해서 그 주소를 **자동으로** 고르기.
+- [HelperConfig, withdraw 테스트, storage](03-helperconfig-withdraw-storage.md)
 
 ## 감사 관점
 - 외부 가격 형변환 줄(`uint256(answer)`) = 의심할 자리. `answer > 0`, `updatedAt`(오래된 가격) 확인이 있나.
