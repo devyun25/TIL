@@ -67,7 +67,12 @@
 - [ ] nonce, chainId, deadline이 서명 내용에 들어가 있나? (재사용 방지)
 
 ## 7. 정보 노출
-- [ ] `private` 변수에 비밀(비밀번호, 정답)을 넣지 않았나? **블록체인은 전부 공개다.**
+- [ ] `private` 변수에 비밀(비밀번호, 정답)을 넣지 않았나? **블록체인은 전부 공개다.** (storage 직접 읽기, calldata에도 남음)
+
+## 8. 문서와 코드
+- [ ] NatSpec/README의 약속(누가, 무엇을)과 코드가 일치하나? 다르면 거기가 버그
+- [ ] 주석이 코드와 안 맞나? (없는 `@param` 등) → Informational
+- [ ] (구버전) constructor 역할 함수 이름이 컨트랙트 이름과 정확히 같은가?
 
 ## 지금까지 본 예시
 | 코드 | 문제 |
@@ -85,3 +90,6 @@
 | Basics.sol (연습) | `Basic()`이 public, 권한 없음 → 누구나 주인 자리 기록을 덮어씀 |
 | Foundry FundMe (storage) | `s_priceFeed`는 한 번만 쓰고 안 바뀜 → immutable 가능 (Gas) |
 | Lottery (Raffle) | VRF 콜백에 코디네이터 검사, performUpkeep에 checkUpkeep 재확인, CEI 있음. 없으면 각각 난수 주입 / 조기 추첨 |
+| PasswordStore (첫 감사) | High: setPassword 접근 제어 없음, 비밀번호 체인 저장. Info: 없는 @param. Gas: s_owner immutable |
+| Ethernaut 2 Fallout | constructor 이름 오타 → 아무나 owner |
+| Ethernaut 4 Telephone | tx.origin 인증 → 중간 컨트랙트로 우회 |

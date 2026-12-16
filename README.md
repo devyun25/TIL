@@ -46,10 +46,15 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [Fund Me 마무리: HelperConfig, broadcast와 owner, withdraw 테스트, storage 슬롯](notes/foundry/03-helperconfig-withdraw-storage.md)
 - [Lottery: 약한 난수, VRF 요청/콜백, event, 언제 vs 누가 막기, 테스트 기법 4개](notes/foundry/04-lottery-vrf.md)
 
+### 감사 (Smart Contract Security)
+- [첫 감사: PasswordStore (감사 4단계, storage 직접 읽기, PoC, 보고서)](notes/security/01-passwordstore-audit.md)
+
 ### Ethernaut (공격 풀이 = 감사 리포트 연습)
 - [로컬 실행 (Anvil + localhost:3000), 함정 해결](notes/ethernaut/00-local-setup.md)
 - [Level 0: Hello Ethernaut (public 비밀번호)](notes/ethernaut/level-00-hello-ethernaut.md)
 - [Level 1: Fallback (receive가 owner를 바꾼다)](notes/ethernaut/level-01-fallback.md)
+- [Level 2: Fallout (constructor 이름 오타) — Foundry PoC](notes/ethernaut/level-02-fallout.md)
+- [Level 4: Telephone (tx.origin vs msg.sender) — Foundry PoC](notes/ethernaut/level-04-telephone.md)
 
 ### 웹
 - [HTTP 기초](notes/web/01-http-basics.md)
@@ -72,12 +77,13 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [2026-12-11](daily/2026-12/11.md): Foundry Simple Storage (빌드, keystore, 배포, cast call/send)
 - [2026-12-13](daily/2026-12/13.md): 드림핵 SQL Injection, Foundry Fund Me 테스트·포크·remappings·Mock, Solidity 기초 직접 쓰기
 - [2026-12-15](daily/2026-12/15.md): 재시험(인젝션 3종의 '왜'), Foundry Fund Me 마무리(HelperConfig, storage), Lottery 압축 → Foundry Fundamentals 완강
+- [2026-12-16](daily/2026-12/16.md): Security 시작, 첫 감사 PasswordStore(보고서), Ethernaut 2·4를 Foundry로
 
 ## 진행 상황
 | 분야 | 완료 | 진행 중 |
 |---|---|---|
 | 드림핵 | Linux 101, Linux 201, Building a Web Service, 웹 해킹 기초 XSS·CSRF·SSRF·Access Control·Command Injection·File Vulnerability·SQL Injection 유닛 | 웹 해킹 기초 (남음: NoSQLi, JWT) |
-| Web3 | Blockchain Basics, Simple Storage, Storage Factory, Fund Me (Solidity 기초 과정 완료), Foundry Fundamentals (Simple Storage, Fund Me, Lottery 압축) | Smart Contract Security 시작 |
+| Web3 | Blockchain Basics, Simple Storage, Storage Factory, Fund Me (Solidity 기초 과정 완료), Foundry Fundamentals (Simple Storage, Fund Me, Lottery 압축) | Smart Contract Security (PasswordStore 완료 → 다음 Puppy Raffle) |
 
 ## 규칙
 - 워게임은 **풀이와 페이로드까지** 정리한다. 단, **플래그 값(`DH{...}`)은 올리지 않는다.**
@@ -91,7 +97,7 @@ README.md          ← 지금 이 파일 (목차)
 mistakes.md        ← 헷갈렸던 것 모음
 cheatsheets/       ← 실전용 체크리스트, 빠른 참고
 notes/             ← 주제별 개념 정리
-  linux/ blockchain/ solidity/ foundry/ web/ ethernaut/
+  linux/ blockchain/ solidity/ foundry/ security/ web/ ethernaut/
 daily/             ← 날짜별 TIL
   2026-11/ 2026-12/
 ```

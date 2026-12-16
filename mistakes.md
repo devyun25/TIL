@@ -62,6 +62,13 @@
 | 잔액 비교 기준은 아무 때나 적어도 된다 | 기준점은 사건 **전에**. 후에 적으면 이미 바뀐 값이 기준이 됨 | [HelperConfig](notes/foundry/03-helperconfig-withdraw-storage.md) |
 | interface 타입 상태 변수는 storage에 없다 | 내용은 주소 하나 → 일반 상태 변수, 슬롯 차지 (constant/immutable만 빠짐) | [HelperConfig](notes/foundry/03-helperconfig-withdraw-storage.md) |
 | Mock 파일도 `.t.sol` | `.t.sol` = 테스트 파일. Mock은 소품이라 `test/mocks/이름.sol` | [Lottery](notes/foundry/04-lottery-vrf.md) |
+| 함수를 `private`으로 바꾸면 남이 못 부른다 = 권한 | `private`은 **이 컨트랙트 안에서만**. owner도 밖에서 못 불러 기능이 망가짐. 권한은 `onlyOwner` | [PasswordStore](notes/security/01-passwordstore-audit.md) |
+| getter에 owner 검사가 있으면 아무도 못 읽는다 | 검사는 **함수를 거칠 때만**. `cast storage`/`vm.load`는 함수를 안 부르고 칸을 직접 읽음 | [PasswordStore](notes/security/01-passwordstore-audit.md) |
+| 보고서 한 항목에 관련 버그를 같이 써도 된다 | **한 항목 = 원인 하나.** 섞으면 하나만 고치고 끝낼 수 있음 | [PasswordStore](notes/security/01-passwordstore-audit.md) |
+| `설계도이름.함수()`로 부른다 | **배포된 인스턴스**(소문자 변수)에 대고 부른다. `returns` 없는 함수는 결과를 변수에 못 받음 | [PasswordStore](notes/security/01-passwordstore-audit.md) |
+| `/* constructor */` 주석이 달린 함수는 constructor | 이름이 컨트랙트와 다르면(`Fal1out`) **평범한 public 함수**. 지금은 `constructor` 키워드만 인정 | [Ethernaut 2](notes/ethernaut/level-02-fallout.md) |
+| `payable` 함수는 돈을 내야 실행된다 | `payable` = 받을 **수 있다**. 0 ETH로도 실행됨 | [Ethernaut 2](notes/ethernaut/level-02-fallout.md) |
+| 지갑이 직접 부르면 `tx.origin != msg.sender`가 참 | 직접 부르면 둘은 **항상 같다**. 중간에 컨트랙트를 끼워야 달라짐 | [Ethernaut 4](notes/ethernaut/level-04-telephone.md) |
 
 ## 웹
 | ❌ | ✅ | 자세히 |
