@@ -70,6 +70,7 @@ await ethereum.request({ method: "eth_chainId" })   // '0x7a69' = 31337이면 �
 ```
 
 ## 공격 컨트랙트 배포·호출 (로컬 anvil)
+> 명령어 전체 정리: [forge · cast · anvil](../../cheatsheets/foundry-cast.md)
 ```bash
 # --unlocked --from: anvil 기본 계정을 키 없이 사용 (로컬 전용)
 forge create src/공격.sol:공격 --rpc-url http://127.0.0.1:8545 --unlocked --from 0xf39F...2266 --broadcast   # ETH 같이: --value 0.001ether

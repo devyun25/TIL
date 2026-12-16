@@ -11,6 +11,7 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 | 웹 버그바운티 할 때 | [웹 버그바운티 체크리스트](cheatsheets/web-bugbounty.md) |
 | wei, 1e18, 1e8 계산이 헷갈릴 때 | [단위와 숫자](cheatsheets/units-and-numbers.md) |
 | Remix 사용법이 기억 안 날 때 | [Remix + Sepolia](cheatsheets/remix-sepolia.md) |
+| forge·cast 명령어가 기억 안 날 때 | [forge · cast · anvil](cheatsheets/foundry-cast.md) |
 | Foundry 큰 흐름이 헷갈릴 때 | [흐름 지도](notes/foundry/00-flow-map.md) |
 | 로컬 Ethernaut 다시 켤 때 | [Ethernaut 로컬 실행](notes/ethernaut/00-local-setup.md) |
 | 개념을 자세히 다시 볼 때 | 아래 주제별 노트 |
