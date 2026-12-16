@@ -53,6 +53,8 @@ yarn start:ethernaut          # http://localhost:3000
 |---|---|---|
 | `Game not deployed` 창 | 메타마스크 **사이트별 네트워크**가 메인넷. 지갑 위쪽은 Localhost여도 사이트는 따로 기억함 | 메타마스크 맨 아래 `localhost:3000` 줄의 네트워크 아이콘 → Localhost |
 | Deploy game 누르니 "You are on a mainnet" | 사이트가 받은 chainId가 1/137/10/42161/56 (소스 `deploycontract.js`의 조건) | **취소.** 위와 같은 원인 |
+| `Unable to retrieve level instance… not mined within 50 blocks` | 체인을 새로 켰는데 MetaMask가 **옛날 nonce**를 기억 → 체인이 앞 번호를 기다리며 처리 안 함 | MetaMask 설정 → Developer tools(또는 Advanced) → **Clear activity / Reset account** → 새로고침. 체인을 껐다 켤 때마다 |
+| `cast`로 보낸 뒤 Submit이 멈춤 | `cast`가 같은 계정 nonce를 MetaMask 몰래 올림 | 위와 같이 활동 데이터 지우기 |
 | 새 터미널에서 `nvm: command not found` | 시작 파일의 깨진 줄(`source/Users/...`, 띄어쓰기 없음) 때문에 `~/.bashrc`가 안 읽힘 | 임시: `source ~/.bashrc` / 근본: `grep -n "Users/chaey" ~/.bash_profile ~/.profile ~/.bashrc`로 그 줄 찾아 고치기 |
 
 ## 확인 명령
@@ -66,6 +68,18 @@ cast code 0x5FbDB2315678afecb367f032d93F642f64180aa3 --rpc-url http://127.0.0.1:
 // 브라우저 콘솔: 사이트가 보는 체인
 await ethereum.request({ method: "eth_chainId" })   // '0x7a69' = 31337이면 정상
 ```
+
+## 공격 컨트랙트 배포·호출 (로컬 anvil)
+```bash
+# --unlocked --from: anvil 기본 계정을 키 없이 사용 (로컬 전용)
+forge create src/공격.sol:공격 --rpc-url http://127.0.0.1:8545 --unlocked --from 0xf39F...2266 --broadcast   # ETH 같이: --value 0.001ether
+cast send <공격 주소> "함수(타입,타입)" 값1 값2 --rpc-url http://127.0.0.1:8545 --unlocked --from 0xf39F...2266
+cast storage <주소> <슬롯> --rpc-url http://127.0.0.1:8545
+```
+```js
+contract.address            // 인스턴스 주소 (레벨마다, 새로 받을 때마다 다름)
+```
+- Foundry 테스트(PoC)로 먼저 풀고, 게임 화면은 확인용. 테스트의 `vm.prank`는 콘솔에선 필요 없음(MetaMask 계정이 보냄).
 
 ## 레벨 코드만 필요할 때
 웹 화면 없이 `~/web3/ethernaut/contracts/src/levels/`의 원본을 Foundry 프로젝트로 가져와 **공격을 테스트로** 쓴다. (= 감사 PoC 방식)

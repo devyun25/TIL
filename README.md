@@ -54,7 +54,12 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [Level 0: Hello Ethernaut (public 비밀번호)](notes/ethernaut/level-00-hello-ethernaut.md)
 - [Level 1: Fallback (receive가 owner를 바꾼다)](notes/ethernaut/level-01-fallback.md)
 - [Level 2: Fallout (constructor 이름 오타) — Foundry PoC](notes/ethernaut/level-02-fallout.md)
+- [Level 3: Coin Flip (블록 값 난수) — Foundry PoC](notes/ethernaut/level-03-coin-flip.md)
 - [Level 4: Telephone (tx.origin vs msg.sender) — Foundry PoC](notes/ethernaut/level-04-telephone.md)
+- [Level 5: Token (0.6 언더플로)](notes/ethernaut/level-05-token.md)
+- [Level 6: Delegation (delegatecall, storage 충돌)](notes/ethernaut/level-06-delegation.md)
+- [Level 7: Force (selfdestruct 강제 입금, griefing)](notes/ethernaut/level-07-force.md)
+- [Level 8: Vault (private storage 읽기)](notes/ethernaut/level-08-vault.md)
 
 ### 웹
 - [HTTP 기초](notes/web/01-http-basics.md)
@@ -77,7 +82,7 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [2026-12-11](daily/2026-12/11.md): Foundry Simple Storage (빌드, keystore, 배포, cast call/send)
 - [2026-12-13](daily/2026-12/13.md): 드림핵 SQL Injection, Foundry Fund Me 테스트·포크·remappings·Mock, Solidity 기초 직접 쓰기
 - [2026-12-15](daily/2026-12/15.md): 재시험(인젝션 3종의 '왜'), Foundry Fund Me 마무리(HelperConfig, storage), Lottery 압축 → Foundry Fundamentals 완강
-- [2026-12-16](daily/2026-12/16.md): Security 시작, 첫 감사 PasswordStore(보고서), Ethernaut 2·4를 Foundry로
+- [2026-12-16](daily/2026-12/16.md): Security 시작, 첫 감사 PasswordStore(보고서), Ethernaut 2·3·4 Foundry PoC, 새벽 게임 화면 Level 2~8 클리어
 
 ## 진행 상황
 | 분야 | 완료 | 진행 중 |

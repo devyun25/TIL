@@ -69,6 +69,11 @@
 | `/* constructor */` 주석이 달린 함수는 constructor | 이름이 컨트랙트와 다르면(`Fal1out`) **평범한 public 함수**. 지금은 `constructor` 키워드만 인정 | [Ethernaut 2](notes/ethernaut/level-02-fallout.md) |
 | `payable` 함수는 돈을 내야 실행된다 | `payable` = 받을 **수 있다**. 0 ETH로도 실행됨 | [Ethernaut 2](notes/ethernaut/level-02-fallout.md) |
 | 지갑이 직접 부르면 `tx.origin != msg.sender`가 참 | 직접 부르면 둘은 **항상 같다**. 중간에 컨트랙트를 끼워야 달라짐 | [Ethernaut 4](notes/ethernaut/level-04-telephone.md) |
+| Coin Flip은 운에 맡기는 문제 | 같은 tx에서 같은 공식을 계산하면 **100%** | [Ethernaut 3](notes/ethernaut/level-03-coin-flip.md) |
+| tx.origin은 항상 피해자 | **트랜잭션을 처음 시작한 지갑**. 내가 시작하면 나, 피싱이면 피해자 | [Ethernaut 4](notes/ethernaut/level-04-telephone.md) |
+| delegatecall 안의 msg.sender = delegatecall한 컨트랙트 | **원래 호출자 그대로**. storage도 호출한 쪽 것 | [Ethernaut 6](notes/ethernaut/level-06-delegation.md) |
+| receive가 없으면 ETH를 못 받는다 | `selfdestruct`, 배포 전 송금으로 **강제 입금** 가능 | [Ethernaut 7](notes/ethernaut/level-07-force.md) |
+| `cast send 주소 "attack(0x값)"` | 따옴표 안은 **시그니처(타입)**: `"attack(address)" 0x값` | [Ethernaut 7](notes/ethernaut/level-07-force.md) |
 
 ## 웹
 | ❌ | ✅ | 자세히 |

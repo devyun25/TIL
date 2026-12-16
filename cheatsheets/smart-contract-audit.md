@@ -19,6 +19,7 @@
 
 ## 2. 돈 흐름
 - [ ] 받은 ETH를 **꺼낼 방법**이 있나? (없으면 locked ether)
+- [ ] `address(this).balance`를 판단 근거로 쓰지 않나? (selfdestruct 강제 입금 → griefing/donation 공격) → 내부 장부 변수로
 - [ ] `payable`이 붙어야 할 곳에 있고, 붙으면 안 될 곳엔 없나?
 - [ ] 장부 업데이트가 `=`가 아니라 `+=`/`-=`로 맞게 돼 있나?
 - [ ] 외부로 돈을 보내기 **전에** 상태를 먼저 바꾸나? (재진입, Checks-Effects-Interactions)
@@ -29,6 +30,7 @@
 ## 3. 외부 호출과 오라클
 - [ ] 외부 컨트랙트 주소가 하드코딩돼 있지 않나? 누가 바꿀 수 있나?
 - [ ] 외부 호출 결과를 그대로 믿지 않나?
+- [ ] 사용자 입력(`msg.data`)을 그대로 `delegatecall`하지 않나? 대상과 **storage 배치가 같은가**? 반환값을 확인하나?
 - [ ] 오라클 가격: `updatedAt`으로 **오래된 가격(stale)** 확인을 하나?
 - [ ] 오라클 가격: `answer > 0` 확인 후 `uint256()` 변환을 하나?
 - [ ] `decimals`를 하드코딩하지 않나?
@@ -40,6 +42,7 @@
 - [ ] 단위(wei, 1e8, 1e18)가 맞나?
 - [ ] 형변환(`uint256(int)`, 작은 타입으로 줄이기)에서 값이 조용히 바뀌지 않나?
 - [ ] `unchecked` 블록 안에서 오버플로가 가능하지 않나?
+- [ ] 0.8 미만인데 SafeMath 없이 계산하지 않나? 항상 참인 조건(`uint >= 0`)은 없나?
 - [ ] 경계값: `>` vs `>=`, 배열 인덱스 0과 마지막 (off-by-one)
 
 ## 4-1. 리팩토링, 에러
@@ -93,3 +96,8 @@
 | PasswordStore (첫 감사) | High: setPassword 접근 제어 없음, 비밀번호 체인 저장. Info: 없는 @param. Gas: s_owner immutable |
 | Ethernaut 2 Fallout | constructor 이름 오타 → 아무나 owner |
 | Ethernaut 4 Telephone | tx.origin 인증 → 중간 컨트랙트로 우회 |
+| Ethernaut 3 Coin Flip | blockhash 난수 → 같은 tx에서 미리 계산 |
+| Ethernaut 5 Token | 0.6 언더플로 + 항상 참인 require |
+| Ethernaut 6 Delegation | msg.data 그대로 delegatecall → owner 탈취 |
+| Ethernaut 7 Force | selfdestruct 강제 입금 |
+| Ethernaut 8 Vault | private bytes32 storage 직접 읽기 |
