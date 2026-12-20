@@ -59,9 +59,12 @@
 - [ ] `call`로 보내는 순간 받는 쪽 receive가 **아무 코드나** 실행할 수 있다 → 상태는 그 전에 정리했나 (CEI)
 - [ ] 받는 주소가 EOA라고 가정하지 않나? (컨트랙트일 수 있다)
 - [ ] receive/fallback 안에서 **권한(owner, role)을 바꾸지 않나?** (Ethernaut 1 Fallback)
+- [ ] `_safeMint`(ERC721), ERC777 등 **숨은 외부 호출**이 있나? 받는 쪽이 거부하면 DoS, 받는 쪽이 재진입하면?
 - [ ] 권한을 바꾸는 경로가 여러 개면 **가장 싼 경로**의 조건이 충분히 강한가?
 
 ## 5. 배열, 반복문
+- [ ] 삭제 대신 `address(0)`로만 바꾼 칸이 `length`에 계속 세지지 않나? (Puppy Raffle 환불 빈칸)
+- [ ] 이중 반복문(n²)이 사용자가 늘릴 수 있는 배열을 돌지 않나? → mapping으로 O(1)
 - [ ] 누구나 길이를 늘릴 수 있는 배열을 반복문으로 돌지 않나? (가스 한도 DoS)
 - [ ] 중복 항목이 쌓이지 않나?
 
@@ -101,3 +104,11 @@
 | Ethernaut 6 Delegation | msg.data 그대로 delegatecall → owner 탈취 |
 | Ethernaut 7 Force | selfdestruct 강제 입금 |
 | Ethernaut 8 Vault | private bytes32 storage 직접 읽기 |
+| Puppy Raffle (두 번째 감사) | H: refund 재진입, 약한 난수, totalFees uint64 오버플로, 환불 빈칸 과다 계산 / M: 이중 반복문 DoS, 잔액 엄격 비교 / L: 0번 인덱스 혼동, feeAddress 0 주소 |
+
+## 심각도 주장하기
+- 기준은 **영향 × 가능성**. "누구 잘못"은 근거가 아니다.
+- 공격자 없이 **정상 사용만으로** 발생하면 가능성 높음.
+- 돈이 **도둑맞는** 것뿐 아니라 **잘못 가거나 묶이는** 것도 자금 피해.
+- 다른 함수의 작동까지 망가뜨리면(연결 피해) 영향을 올려 주장할 근거.
+- Mitigation: "이 검사의 원래 의도는?"부터.

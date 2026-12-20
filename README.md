@@ -49,6 +49,7 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 
 ### 감사 (Smart Contract Security)
 - [첫 감사: PasswordStore (감사 4단계, storage 직접 읽기, PoC, 보고서)](notes/security/01-passwordstore-audit.md)
+- [두 번째 감사: Puppy Raffle (질문 7개 정찰, PoC 4개, 심각도 주장)](notes/security/02-puppy-raffle-audit.md) · [최종 보고서](notes/security/puppy-raffle-findings.md)
 
 ### Ethernaut (공격 풀이 = 감사 리포트 연습)
 - [로컬 실행 (Anvil + localhost:3000), 함정 해결](notes/ethernaut/00-local-setup.md)
@@ -84,12 +85,13 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [2026-12-13](daily/2026-12/13.md): 드림핵 SQL Injection, Foundry Fund Me 테스트·포크·remappings·Mock, Solidity 기초 직접 쓰기
 - [2026-12-15](daily/2026-12/15.md): 재시험(인젝션 3종의 '왜'), Foundry Fund Me 마무리(HelperConfig, storage), Lottery 압축 → Foundry Fundamentals 완강
 - [2026-12-16](daily/2026-12/16.md): Security 시작, 첫 감사 PasswordStore(보고서), Ethernaut 2·3·4 Foundry PoC, 새벽 게임 화면 Level 2~8 클리어
+- [2026-12-20](daily/2026-12/20.md): Puppy Raffle 감사 전체 (정찰 → PoC 4개 → 보고서 High 4·Medium 2)
 
 ## 진행 상황
 | 분야 | 완료 | 진행 중 |
 |---|---|---|
 | 드림핵 | Linux 101, Linux 201, Building a Web Service, 웹 해킹 기초 XSS·CSRF·SSRF·Access Control·Command Injection·File Vulnerability·SQL Injection 유닛 | 웹 해킹 기초 (남음: NoSQLi, JWT) |
-| Web3 | Blockchain Basics, Simple Storage, Storage Factory, Fund Me (Solidity 기초 과정 완료), Foundry Fundamentals (Simple Storage, Fund Me, Lottery 압축) | Smart Contract Security (PasswordStore 완료 → 다음 Puppy Raffle) |
+| Web3 | Blockchain Basics, Simple Storage, Storage Factory, Fund Me (Solidity 기초 과정 완료), Foundry Fundamentals (Simple Storage, Fund Me, Lottery 압축) | Smart Contract Security (PasswordStore·Puppy Raffle 완료 → 다음 First Flight) |
 
 ## 규칙
 - 워게임은 **풀이와 페이로드까지** 정리한다. 단, **플래그 값(`DH{...}`)은 올리지 않는다.**

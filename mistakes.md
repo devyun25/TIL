@@ -74,6 +74,12 @@
 | delegatecall 안의 msg.sender = delegatecall한 컨트랙트 | **원래 호출자 그대로**. storage도 호출한 쪽 것 | [Ethernaut 6](notes/ethernaut/level-06-delegation.md) |
 | receive가 없으면 ETH를 못 받는다 | `selfdestruct`, 배포 전 송금으로 **강제 입금** 가능 | [Ethernaut 7](notes/ethernaut/level-07-force.md) |
 | `cast send 주소 "attack(0x값)"` | 따옴표 안은 **시그니처(타입)**: `"attack(address)" 0x값` | [Ethernaut 7](notes/ethernaut/level-07-force.md) |
+| 테스트가 PASS면 공격이 증명된 것 | **assert가 있어야** 증명. assert 없으면 revert만 안 나도 PASS | [Puppy Raffle](notes/security/02-puppy-raffle-audit.md) |
+| `internal` 함수는 제대로 동작 안 한다 | `internal` = 이 컨트랙트 안에서만 부를 수 있음. 동작은 정상. 문제는 **아무도 안 부른다**(dead code) | [Puppy Raffle](notes/security/02-puppy-raffle-audit.md) |
+| uint64 오버플로는 가능성이 희박 | 최댓값 ≈ 18.4 ETH. 참가비 1 ETH·수수료 20%면 **약 93명**에 넘친다. 직접 계산하기 | [Puppy Raffle](notes/security/02-puppy-raffle-audit.md) |
+| 개발자 잘못이니 심각도를 낮춘다 | 심각도는 **영향 × 가능성**만. 모든 버그는 개발자 잘못 | [Puppy Raffle](notes/security/02-puppy-raffle-audit.md) |
+| 직접 훔치는 게 아니면 Low | 돈이 **잘못 가거나 묶여도** 자금 피해. Puppy Raffle 환불 빈칸 = High | [Puppy Raffle](notes/security/02-puppy-raffle-audit.md) |
+| 0 주소가 당첨되면 상금이 영영 사라진다 | `_safeMint(address(0))`가 revert → 트랜잭션 전체 취소 (추첨 실패) | [Puppy Raffle](notes/security/02-puppy-raffle-audit.md) |
 
 ## 웹
 | ❌ | ✅ | 자세히 |
