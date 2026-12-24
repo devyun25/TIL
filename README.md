@@ -50,6 +50,7 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 ### 감사 (Smart Contract Security)
 - [첫 감사: PasswordStore (감사 4단계, storage 직접 읽기, PoC, 보고서)](notes/security/01-passwordstore-audit.md)
 - [두 번째 감사: Puppy Raffle (질문 7개 정찰, PoC 4개, 심각도 주장)](notes/security/02-puppy-raffle-audit.md) · [최종 보고서](notes/security/puppy-raffle-findings.md)
+- [세 번째 감사: One Shot (진행 중 — `_safeMint` 재진입, 빈손 도전, PoC 3개)](notes/security/03-one-shot-audit.md)
 
 ### Ethernaut (공격 풀이 = 감사 리포트 연습)
 - [로컬 실행 (Anvil + localhost:3000), 함정 해결](notes/ethernaut/00-local-setup.md)
@@ -62,6 +63,10 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [Level 6: Delegation (delegatecall, storage 충돌)](notes/ethernaut/level-06-delegation.md)
 - [Level 7: Force (selfdestruct 강제 입금, griefing)](notes/ethernaut/level-07-force.md)
 - [Level 8: Vault (private storage 읽기)](notes/ethernaut/level-08-vault.md)
+- [Level 9: King (송금 거부 DoS) — Foundry PoC](notes/ethernaut/level-09-king.md)
+- [Level 10: Re-entrancy (CEI) — Foundry PoC](notes/ethernaut/level-10-reentrancy.md)
+- [Level 11: Elevator (외부 대답을 두 번 믿음) — Foundry PoC](notes/ethernaut/level-11-elevator.md)
+- [Level 12: Privacy (슬롯 계산, bytes 자르기)](notes/ethernaut/level-12-privacy.md)
 
 ### 웹
 - [HTTP 기초](notes/web/01-http-basics.md)
@@ -74,6 +79,8 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [Command Injection: 메타 문자, command-injection-1 풀이](notes/web/08-command-injection.md)
 - [파일 취약점: Path Traversal, 업로드(웹 셸·XSS), Apache FilesMatch](notes/web/09-file-vulnerability.md)
 - [SQL Injection: 쿼리 틀과 입력 자리, 서브쿼리 INSERT, Union vs Blind](notes/web/10-sql-injection.md)
+- [NoSQL Injection: 타입 혼동, $regex Blind, Mango 풀이](notes/web/11-nosql-injection.md)
+- [JWT: 구조, 서명, alg none, 인젝션별 막는 법 비교](notes/web/12-jwt.md)
 
 ## 날짜별 기록
 - [2026-11-26](daily/2026-11/26.md): 리눅스 링크와 프로세스, 블록체인 기초, Sepolia 첫 송금(204,600 가스), SSH 키 워게임
@@ -86,12 +93,16 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [2026-12-15](daily/2026-12/15.md): 재시험(인젝션 3종의 '왜'), Foundry Fund Me 마무리(HelperConfig, storage), Lottery 압축 → Foundry Fundamentals 완강
 - [2026-12-16](daily/2026-12/16.md): Security 시작, 첫 감사 PasswordStore(보고서), Ethernaut 2·3·4 Foundry PoC, 새벽 게임 화면 Level 2~8 클리어
 - [2026-12-20](daily/2026-12/20.md): Puppy Raffle 감사 전체 (정찰 → PoC 4개 → 보고서 High 4·Medium 2)
+- [2026-12-21](daily/2026-12/21.md): Ethernaut 9 King PoC, 재시험 SQLi·파일 업로드 졸업
+- [2026-12-22](daily/2026-12/22.md): NoSQL Injection, JWT → 드림핵 웹 해킹 기초 완료, XSS 졸업
+- [2026-12-23](daily/2026-12/23.md): Ethernaut 10~12, One Shot 감사 시작
+- [2026-12-24](daily/2026-12/24.md): One Shot 버그 4개, PoC 3개
 
 ## 진행 상황
 | 분야 | 완료 | 진행 중 |
 |---|---|---|
-| 드림핵 | Linux 101, Linux 201, Building a Web Service, 웹 해킹 기초 XSS·CSRF·SSRF·Access Control·Command Injection·File Vulnerability·SQL Injection 유닛 | 웹 해킹 기초 (남음: NoSQLi, JWT) |
-| Web3 | Blockchain Basics, Simple Storage, Storage Factory, Fund Me (Solidity 기초 과정 완료), Foundry Fundamentals (Simple Storage, Fund Me, Lottery 압축) | Smart Contract Security (PasswordStore·Puppy Raffle 완료 → 다음 First Flight) |
+| 드림핵 | Linux 101, Linux 201, Building a Web Service, **웹 해킹 기초 과정** | 다음: Deep Dive |
+| Web3 | Blockchain Basics, Simple Storage, Storage Factory, Fund Me (Solidity 기초 과정 완료), Foundry Fundamentals (Simple Storage, Fund Me, Lottery 압축) | Smart Contract Security (PasswordStore·Puppy Raffle 완료, One Shot 진행 중) |
 
 ## 규칙
 - 워게임은 **풀이와 페이로드까지** 정리한다. 단, **플래그 값(`DH{...}`)은 올리지 않는다.**

@@ -113,3 +113,12 @@
 | `../`는 정확한 개수만큼 | 루트에서 `..`는 루트에 머문다. 넉넉히 넣어도 된다 | [파일 취약점](notes/web/09-file-vulnerability.md) |
 | SQLi 서브쿼리는 아무 데나 붙이면 된다 | INSERT의 VALUES 안에서는 **값이 들어갈 자리**에만. `', (SELECT ...))#` | [SQL Injection](notes/web/10-sql-injection.md) |
 | 파일 업로드 취약점 = 경로를 따라가 트리 유추 | 그건 **다운로드**(Path Traversal, 읽기). 업로드는 실행될 파일을 **쓰기** (웹 셸 RCE, html/svg XSS) | [파일 취약점](notes/web/09-file-vulnerability.md) |
+| 재진입은 돈(ETH)을 받을 때만 된다 | `_safeMint` 같은 **남의 코드를 부르는 곳**이면 어디든. 다른 컨트랙트의 함수도 부를 수 있다 | [One Shot](notes/security/03-one-shot-audit.md) |
+| `_safeMint`는 이름대로 안전하다 | 받는 쪽의 `onERC721Received`를 부른다 → 제어권이 넘어간다 | [One Shot](notes/security/03-one-shot-audit.md) |
+| revert돼도 앞에서 바꾼 상태(`defender = 0`)는 남는다 | 트랜잭션 전체가 없던 일. 방어자는 그대로 무대 위 | [One Shot](notes/security/03-one-shot-audit.md) |
+| 토큰 `transfer(B, 양)`도 A가 B에게 보내는 것 | 보내는 쪽은 **이 줄을 실행하는 컨트랙트** | [One Shot](notes/security/03-one-shot-audit.md) |
+| 재진입 `receive`에서 `attack()`을 다시 부른다 | 입금은 한 번, **출금만** 반복 | [Re-entrancy](notes/ethernaut/level-10-reentrancy.md) |
+| 변수에 담아 둔 `elevator.top()`은 자동으로 갱신된다 | 그 순간의 복사본. 다시 읽어야 한다 | [Elevator](notes/ethernaut/level-11-elevator.md) |
+| `bytes32`를 줄이면 뒤쪽이 남는다 | `bytes`는 **앞**이 남고, `uint`는 **뒤**가 남는다 | [Privacy](notes/ethernaut/level-12-privacy.md) |
+| XSS도 Prepared Statement로 막는다 | 그건 SQL 전용. XSS는 **출력할 때 이스케이프** | [JWT 노트의 비교표](notes/web/12-jwt.md) |
+| JWT 내용은 암호화돼 있다 | 누구나 읽는다. 못 하는 건 **위조** | [JWT](notes/web/12-jwt.md) |
