@@ -50,7 +50,7 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 ### 감사 (Smart Contract Security)
 - [첫 감사: PasswordStore (감사 4단계, storage 직접 읽기, PoC, 보고서)](notes/security/01-passwordstore-audit.md)
 - [두 번째 감사: Puppy Raffle (질문 7개 정찰, PoC 4개, 심각도 주장)](notes/security/02-puppy-raffle-audit.md) · [최종 보고서](notes/security/puppy-raffle-findings.md)
-- [세 번째 감사: One Shot (진행 중 — `_safeMint` 재진입, 빈손 도전, PoC 3개)](notes/security/03-one-shot-audit.md)
+- [세 번째 감사: One Shot (진행 중 — `_safeMint` 재진입, 빈손 도전, PoC 3개)](notes/security/03-one-shot-audit.md) · [폰으로 보는 정찰 노트](notes/security/03-one-shot-pocket.md) · [메모장](notes/security/03-one-shot-memo.md)
 
 ### Ethernaut (공격 풀이 = 감사 리포트 연습)
 - [로컬 실행 (Anvil + localhost:3000), 함정 해결](notes/ethernaut/00-local-setup.md)
