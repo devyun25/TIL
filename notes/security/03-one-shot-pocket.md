@@ -5,7 +5,7 @@
 
 메모는 [메모장](03-one-shot-memo.md)에. 정찰이 끝날 때까지 남의 보고서는 검색하지 않는다.
 
-**바로 가기:** [약속](#약속) · [질문](#질문) · [1 CredToken](#1-credtoken) · [2 OneShot](#2-oneshot) · [3 Streets](#3-streets) · [4 RapBattle](#4-rapbattle) · [부품 사전](#부품-사전)
+**바로 가기:** [약속](#약속) · [질문](#질문) · [보는 순서](#보는-순서) · [1 CredToken](#1-credtoken) · [2 OneShot](#2-oneshot) · [3 Streets](#3-streets) · [4 RapBattle](#4-rapbattle) · [부품 사전](#부품-사전)
 
 ## 약속
 README에 적힌 내용. 코드가 이것과 다르면 버그 후보다.
@@ -33,6 +33,30 @@ README에 적힌 내용. 코드가 이것과 다르면 버그 후보다.
 
 **입력값 괴롭히기:** 0 / 엄청 큰 수 / 내 것이 아닌 것 / 두 번 / 순서 바꾸기
 → 막는 줄을 손가락으로 짚는다. 있으면 `@ok`, 못 찾으면 `@audit?`
+
+## 보는 순서
+의심스러운 순서가 아니라 **짧은 것부터, 부르는 순서대로**. 함수 하나에 5분.
+
+**첫째 날 (12/25)**
+- [ ] `CredToken`: [setStreetsContract](#setstreetscontract), [mint](#mint)
+- [ ] `OneShot`: [setStreetsContract](#setstreetscontract-1), [updateRapperStats](#updaterapperstats)
+- [ ] `OneShot`: [getRapperStats, getNextTokenId](#getrapperstats-getnexttokenid)
+
+**둘째 날 (12/26)**
+- [ ] `Streets`: [onERC721Received](#onerc721received)
+- [ ] `RapBattle`: [getRapperSkill](#getrapperskill)
+- [ ] `RapBattle`: [_battle](#_battle) (제일 길어서 15분)
+
+**시간이 남으면 한 번 더**
+- [ ] [stake](#stake), [unstake](#unstake), [mintRapper](#mintrapper), [goOnStageOrBattle](#goonstageorbattle)
+
+**함수마다 네 가지**
+1. **누가** 부를 수 있나? 그 사람이 나쁜 마음을 먹으면?
+2. **원래 기능**과 코드가 정말 같은가?
+3. **약속 8개** 중 관련된 것은? 지켜지나?
+4. **이상한 값**(0, 엄청 큰 수, 남의 것)을 넣으면 어느 줄이 막나?
+
+괜찮으면 `@ok`와 이유 한 줄. **5분 안에 답이 안 나오면 `@audit?`나 `@?`로 표시하고 다음으로 간다.**
 
 ## 어디까지 봤나
 | 함수 | 상태 |
