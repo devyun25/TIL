@@ -50,7 +50,10 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 ### 감사 (Smart Contract Security)
 - [첫 감사: PasswordStore (감사 4단계, storage 직접 읽기, PoC, 보고서)](notes/security/01-passwordstore-audit.md)
 - [두 번째 감사: Puppy Raffle (질문 7개 정찰, PoC 4개, 심각도 주장)](notes/security/02-puppy-raffle-audit.md) · [최종 보고서](notes/security/puppy-raffle-findings.md)
-- [세 번째 감사: One Shot (진행 중 — `_safeMint` 재진입, 빈손 도전, PoC 3개)](notes/security/03-one-shot-audit.md) · [폰으로 보는 정찰 노트](notes/security/03-one-shot-pocket.md) · [메모장](notes/security/03-one-shot-memo.md)
+- [세 번째 감사: One Shot (`_safeMint` 재진입, 빈손 도전, 난수 예측, PoC 4개)](notes/security/03-one-shot-audit.md) · [보고서 초안](notes/security/one-shot-findings.md) · [폰으로 보는 정찰 노트](notes/security/03-one-shot-pocket.md) · [메모장](notes/security/03-one-shot-memo.md)
+
+### 디파이
+- [AMM 첫걸음: 상자 하나로 이해하는 `x * y = k` (폰으로 보기)](notes/defi/01-amm-pocket.md)
 
 ### Ethernaut (공격 풀이 = 감사 리포트 연습)
 - [로컬 실행 (Anvil + localhost:3000), 함정 해결](notes/ethernaut/00-local-setup.md)
@@ -97,12 +100,14 @@ Web3 스마트 컨트랙트 감사와 웹 해킹을 공부하며 정리하는 �
 - [2026-12-22](daily/2026-12/22.md): NoSQL Injection, JWT → 드림핵 웹 해킹 기초 완료, XSS 졸업
 - [2026-12-23](daily/2026-12/23.md): Ethernaut 10~12, One Shot 감사 시작
 - [2026-12-24](daily/2026-12/24.md): One Shot 버그 4개, PoC 3개
+- [2026-12-26](daily/2026-12/26.md): One Shot 정찰 완료와 채점, 보고서 H-1~H-3
+- [2026-12-27](daily/2026-12/27.md): One Shot 난수 예측 PoC, H-4
 
 ## 진행 상황
 | 분야 | 완료 | 진행 중 |
 |---|---|---|
 | 드림핵 | Linux 101, Linux 201, Building a Web Service, **웹 해킹 기초 과정** | 다음: Deep Dive |
-| Web3 | Blockchain Basics, Simple Storage, Storage Factory, Fund Me (Solidity 기초 과정 완료), Foundry Fundamentals (Simple Storage, Fund Me, Lottery 압축) | Smart Contract Security (PasswordStore·Puppy Raffle 완료, One Shot 진행 중) |
+| Web3 | Blockchain Basics, Simple Storage, Storage Factory, Fund Me (Solidity 기초 과정 완료), Foundry Fundamentals (Simple Storage, Fund Me, Lottery 압축) | Smart Contract Security (PasswordStore·Puppy Raffle 완료, One Shot 보고서 초안) |
 
 ## 규칙
 - 워게임은 **풀이와 페이로드까지** 정리한다. 단, **플래그 값(`DH{...}`)은 올리지 않는다.**
@@ -116,7 +121,7 @@ README.md          ← 지금 이 파일 (목차)
 mistakes.md        ← 헷갈렸던 것 모음
 cheatsheets/       ← 실전용 체크리스트, 빠른 참고
 notes/             ← 주제별 개념 정리
-  linux/ blockchain/ solidity/ foundry/ security/ web/ ethernaut/
+  linux/ blockchain/ solidity/ foundry/ security/ defi/ web/ ethernaut/
 daily/             ← 날짜별 TIL
   2026-11/ 2026-12/
 ```

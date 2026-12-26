@@ -122,3 +122,9 @@
 | `bytes32`를 줄이면 뒤쪽이 남는다 | `bytes`는 **앞**이 남고, `uint`는 **뒤**가 남는다 | [Privacy](notes/ethernaut/level-12-privacy.md) |
 | XSS도 Prepared Statement로 막는다 | 그건 SQL 전용. XSS는 **출력할 때 이스케이프** | [JWT 노트의 비교표](notes/web/12-jwt.md) |
 | JWT 내용은 암호화돼 있다 | 누구나 읽는다. 못 하는 건 **위조** | [JWT](notes/web/12-jwt.md) |
+| 컨트랙트의 난수 식을 공격 컨트랙트에 그대로 복사하면 된다 | 저쪽의 `msg.sender`는 **나(공격 컨트랙트)** 다 → 내 코드에서는 `address(this)` | [One Shot](notes/security/03-one-shot-audit.md) |
+| `msg.sender`는 부른 함수의 주소 | 함수는 주소가 없다. **나를 부른 쪽**의 주소 | [One Shot](notes/security/03-one-shot-audit.md) |
+| 배틀에서 이기는 조건은 `random > 내 실력` | 코드가 비교하는 건 **방어자 실력**. 승패를 정하는 줄을 그대로 뒤집는다 | [One Shot](notes/security/03-one-shot-audit.md) |
+| 약한 난수 = 난수를 조작할 수 있다 | 값을 바꾸는 게 아니라 **미리 계산**한다 = 예측 | [One Shot](notes/security/03-one-shot-audit.md) |
+| 내려올 함수가 없으면 돈이 영원히 묶인다 | 다른 길로 나올 수 있는지 끝까지 따라간다 (자기 자신에게 도전). 그다음 심각도 | [One Shot](notes/security/03-one-shot-audit.md) |
+| 없는 번호의 mapping 값은 쓰레기값 | 기본값이다 (`0`, `false`) | [One Shot](notes/security/03-one-shot-audit.md) |
